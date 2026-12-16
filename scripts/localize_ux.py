@@ -290,7 +290,7 @@ for p in sorted([x for x in ROOT.rglob('*.html') if '.git' not in x.parts]):
   hm=re.search(r'href="([^"]*)"',attrs)
   if not hm or 'hreflang=' in attrs or hm.group(1).startswith(('#','mailto:','http')): continue
   target=norm(urljoin('/'+str(p),hm.group(1).split('#')[0]))
-  if lang_of(target)!=lg and lg in by_path.get(target,{}): remaining+=1
+  if lang_of(target)!=lg and lg in by_path.get(target,{}) and re.sub(r'<[^>]+>','',inner).strip().lower() not in set().union(*LANG_WORDS.values()): remaining+=1; print('LEAK',p,hm.group(1))
 report=['# Localization UX report','',f'- Leakage/switcher links rewritten: {leak_fixed}',f'- Remaining cross-language links with same-language equivalent: {remaining}','- Full Al-Kahf verse anchors: '+', '.join(f'{k}={v}' for k,v in kahf_counts.items()),'- Search pages: '+', '.join(SLUGS[lg]['search'] for lg in LANGS),'- Tools hubs: '+', '.join(SLUGS[lg]['tools'] for lg in LANGS),f'- Search index entries: {len(pages)} ('+', '.join(f"{lg}={sum(1 for e in pages if e['lang']==lg)}" for lg in LANGS)+')','- Slim mobile header, equivalent-page switcher, localized nav/footer/widgets/accents/names.']
 (ROOT/'LOCALIZATION_REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
 print('\n'.join(report))
