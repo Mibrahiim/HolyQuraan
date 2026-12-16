@@ -2,4 +2,4 @@
 
 QuranLive live Quran streams.
 
-Live: https://mibrahiim.github.io/HolyQuraan/
+Live: https://holyquraan.live/
