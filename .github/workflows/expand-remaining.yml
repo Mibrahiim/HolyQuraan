@@ -16,6 +16,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Fix indentation from web editor appends
+        run: |
+          python - <<'PY'
+          def fix(path,marker,skip):
+              lines=open(path,encoding='utf-8').read().split('\n')
+              out=[]; active=False
+              for line in lines:
+                  if line.startswith(marker):
+                      active=True
+                  if active and line.strip() and not line.startswith('def ') and not any(line.startswith(s) for s in skip):
+                      line=' '+line
+                  if active and line.startswith('def W('):
+                      line=' '+line
+                  out.append(line)
+              open(path,'w',encoding='utf-8').write('\n'.join(out))
+              print('fixed indent',path)
+          fix('tools/remaining_tools.py','PRAYER_JS=',['PRAYER_JS=','EN_PRAYER='])
+          fix('tools/remaining_loc.py','def loc_nav',[])
+          fix('tools/generate_remaining.py','NAV_LABELS=',['NAV_LABELS=','NAV_HREFS=','if __name__'])
+          PY
       - name: Compile generators
         run: python -m py_compile tools/generate_remaining.py tools/remaining_data.py tools/remaining_lib.py tools/remaining_tools.py tools/remaining_loc.py
       - name: Generate remaining pages
@@ -34,14 +54,16 @@ jobs:
           urls=root.findall("s:url",ns)
           assert len(urls)>150, len(urls)
           rabbana=open("40-rabbana-duas.html",encoding="utf-8").read()
-          assert rabbana.count('class="card dua"')==40, rabbana.count('class="card dua"')
+          assert rabbana.count('class="card dua"')==40
           bad=[]
           for base,dirs,files in os.walk("."):
-              if ".git" in base: continue
+              if ".git" in base:
+                  continue
               for f in files:
                   if f.endswith(".html"):
                       c=open(os.path.join(base,f),encoding="utf-8",errors="ignore").read()
-                      if "no-referrer" in c: bad.append(os.path.join(base,f))
+                      if "no-referrer" in c:
+                          bad.append(os.path.join(base,f))
           assert not bad, bad
           print("validated",len(idx),"indexed",len(urls),"sitemap urls")
           PY
