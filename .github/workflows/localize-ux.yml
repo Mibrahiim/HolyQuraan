@@ -1,0 +1,23 @@
+name: Localize UX (fr/de/es/ar/en)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  localize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply localized UX fixes
+        run: python3 scripts/localize_ux.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Fix French UX and apply DE/ES/AR/EN: full Kahf, equivalent switcher, tools, widgets, slim header, filtered search"
+          git push
