@@ -168,7 +168,7 @@ for lg in LANGS:
 LANG_WORDS={'en':{'en','english','anglais','englisch','inglés','ingles'},'fr':{'fr','français','francais','french','französisch','francés','frances'},'de':{'de','deutsch','german','allemand','alemán','aleman'},'es':{'es','español','espanol','spanish','espagnol','spanisch'},'ar':{'ar','العربية','arabic','arabe','arabisch','árabe'}}
 leak_fixed=0
 for p in sorted([x for x in ROOT.rglob('*.html') if '.git' not in x.parts]):
- path=str(p); lg=lang_of(path); s=p.read_text(encoding='utf-8',errors='ignore')
+ path=str(p); lg=lang_of(path); s=p.read_text(encoding='utf-8',errors='ignore').replace('assets/global-nav.js"','assets/global-nav.js?v=3"')
  def fix_anchor(m,path=path,lg=lg):
   global leak_fixed
   attrs,inner=m.group(1),m.group(2); hm=re.search(r'href="([^"]*)"',attrs)
