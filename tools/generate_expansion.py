@@ -583,4 +583,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-def _tab_test():  x = 1  if x:    y = 2
