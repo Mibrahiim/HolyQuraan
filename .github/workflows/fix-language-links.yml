@@ -1,0 +1,75 @@
+name: Fix language links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Correct language links sitewide
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root = pathlib.Path('.')
+          exts = {'.html', '.js', '.xml', '.json', '.md', '.py', '.txt'}
+          langs = 'fr|de|es|ar'
+          rules = [
+              (re.compile(r'(https://holyquraan\.live)/(' + langs + r')\.html'), r'\1/\2/'),
+              (re.compile(r'https://holyquraan\.live/en\.html'), 'https://holyquraan.live/'),
+              (re.compile(r'(["\'])/(' + langs + r')\.html(["\'])'), r'\1/\2/\3'),
+              (re.compile(r'(["\'])/en\.html(["\'])'), r'\1/\2'),
+              (re.compile(r'(["\'])(' + langs + r')\.html(["\'])'), r'\1/\2/\3'),
+              (re.compile(r'(["\'])en\.html(["\'])'), r'\1/\2'),
+              (re.compile(r'(["\'])/(' + langs + r')/index\.html(["\'])'), r'\1/\2/\3'),
+              (re.compile(r'(["\'])/index\.html(["\'])'), r'\1/\2'),
+          ]
+          changed = []
+          for path in root.rglob('*'):
+              if not path.is_file() or path.suffix not in exts:
+                  continue
+              if '.git' in path.parts or '.github' in path.parts:
+                  continue
+              if path.name in {'fr.html', 'de.html', 'es.html', 'ar.html', 'en.html'} and len(path.parts) == 1:
+                  continue
+              try:
+                  text = path.read_text(encoding='utf-8')
+              except UnicodeDecodeError:
+                  continue
+              new = text
+              for pattern, repl in rules:
+                  new = pattern.sub(repl, new)
+              if new != text:
+                  path.write_text(new, encoding='utf-8')
+                  changed.append(str(path))
+          print('Fixed language links in %d files:' % len(changed))
+          for name in changed:
+              print(' -', name)
+          # Redirect stubs so old /fr.html-style bookmarks no longer 404.
+          stub = ('<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n'
+                  '<title>Redirecting…</title>\n<link rel="canonical" href="https://holyquraan.live{target}">\n'
+                  '<meta http-equiv="refresh" content="0; url={target}">\n'
+                  '<script>location.replace("{target}");</script>\n</head>\n'
+                  '<body><p><a href="{target}">Continue</a></p></body>\n</html>\n')
+          for lang, target in [('fr', '/fr/'), ('de', '/de/'), ('es', '/es/'), ('ar', '/ar/'), ('en', '/')]:
+              p = root / (lang + '.html')
+              content = stub.format(lang=lang, target=target)
+              if not p.exists() or p.read_text(encoding='utf-8') != content:
+                  p.write_text(content, encoding='utf-8')
+                  print('Wrote redirect stub', p)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No language-link changes needed."
+          else
+            git commit -m "Fix language switcher links sitewide: /fr/ /de/ /es/ /ar/ /"
+            git push
+          fi
