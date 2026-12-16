@@ -163,7 +163,7 @@ NAME_GROUPS = [
 ("Forgiveness, Patience and Repentance","For returning to Allah after sin, delay or despair.",[14,32,34,35,80,82,99]),
 ("Majesty, Sovereignty and Glory","Names that awaken awe: Allah alone is King, First and Last.",[3,4,10,33,36,37,41,48,65,66,67,72,73,78,84,85]),
 ("Power and Might","Nothing resists His will; every tyrant is small before Him.",[8,9,15,20,22,23,24,25,53,54,68,69]),
-("Knowledge, Wisdom and Witness","He hears, sees and knows; nothing of your struggle is lost.",[7,19,26,27,31,43,46,50,57,70,71,75,76]),
+("Knowledge, Wisdom and Witness","He hears, sees and knows; nothing of your struggle is lost.",[7,19,26,27,31,43,46,50,57,70,71,75,76,77]),
 ("Creation, Life and Eternity","The One who began creation, gives life and remains forever.",[11,12,13,49,58,59,60,61,62,63,74,95,96,97]),
 ("Provision, Generosity and Care","For rizq, need and gratitude for every blessing.",[16,17,18,21,39,42,45,56,64,88,89,90,91,92]),
 ("Justice, Truth and Guidance","He judges fairly, guides to light and gathers all for reckoning.",[28,29,40,51,81,86,87,93,94,98]),
