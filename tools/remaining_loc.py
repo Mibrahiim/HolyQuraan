@@ -25,31 +25,31 @@ LOC={
 "prayer":{"h1":"Horarios de oración en La Meca y Medina hoy","intro":"Fayr, amanecer, Dhuhr, Asr, Magrib e Isha en directo para La Meca y Medina, método Umm al-Qura, zona Asia/Riyadh, con fecha hégira y tabla mensual.","live":"../index.html","livebtn":"Ver La Meca en directo","makkah":"La Meca","madinah":"Medina","loading":"Cargando horarios...","month":"Tabla mensual de oración","edu":"<h2>Sobre estos horarios</h2><div class=card><p>Método de la Universidad Umm al-Qura, usado en Arabia Saudí. Isha se fija 90 minutos después de Magrib (120 en Ramadán). Escucha el adhan de la Mezquita Sagrada y de la Mezquita del Profeta en nuestros directos. Confirma siempre con los anuncios oficiales de las mezquitas cuando viajes.</p></div>"},
 "daily_h1":"Versículo, súplica y nombre de Allah del día — con archivo","daily_intro":"Un versículo para reflexionar, una súplica Rabbana y uno de los 99 nombres de Allah cada día, en árabe con traducción al español. Explora el archivo de 30 días.","arabic_h1":"Aprender árabe coránico: alfabeto, palabras frecuentes y gramática","arabic_intro":"Comprende lo que recitas: las 28 letras, las vocales, las palabras más frecuentes del Corán, pronombres, verbos y raíces, con un plan de 30 días sobre las suras cortas."}}
 def loc_nav(lang):
-  L=LOC[lang]; s=L["slugs"]
-  hrefs=["index.html",s["short"],s["rabbana"],s["daily"],s["prayer"],s["zakat"],s["arabic"],"../search.html"]
-  return list(zip(hrefs,L["nav"]))
+   L=LOC[lang]; s=L["slugs"]
+   hrefs=["index.html",s["short"],s["rabbana"],s["daily"],s["prayer"],s["zakat"],s["arabic"],"../search.html"]
+   return list(zip(hrefs,L["nav"]))
 def alternates(key):
-  en={"short":"short-surahs.html","rabbana":"40-rabbana-duas.html","zakat":"zakat-calculator.html","prayer":"prayer-times-makkah-madinah.html","daily":"daily-verse-dua-name.html","arabic":"learn-quranic-arabic.html"}
-  a={"en":en[key],"x-default":en[key]}
-  for lang in LOC: a[lang]=lang+"/"+LOC[lang]["slugs"][key]
-  return a
+   en={"short":"short-surahs.html","rabbana":"40-rabbana-duas.html","zakat":"zakat-calculator.html","prayer":"prayer-times-makkah-madinah.html","daily":"daily-verse-dua-name.html","arabic":"learn-quranic-arabic.html"}
+   a={"en":en[key],"x-default":en[key]}
+   for lang in LOC: a[lang]=lang+"/"+LOC[lang]["slugs"][key]
+   return a
 def localized_pages(lang,surahs,rabbana_items,daily):
-  L=LOC[lang]; s=L["slugs"]; nav=loc_nav(lang)
-  def W(key,title,desc,body):
-   path=lang+"/"+s[key]; write(path,page(path,title,desc,body,lang=lang,nav=nav,alternates=alternates(key)))
-  cards="".join('<div class="card"><h3><a href="../surah-'+x[1]+'.html">'+str(x[0])+'. '+esc(x[2])+' <span lang="ar">'+esc(x[3])+'</span></a></h3><p class="meta">'+str(x[5])+' '+esc(L["verses"])+' · '+esc(x[6])+'</p><p>'+esc(x[4])+'</p></div>' for x in surahs)
-  W("short",L["short_h1"]+" | HolyQuraan",L["short_intro"],'<section class="hero"><h1>'+esc(L["short_h1"])+'</h1><p>'+esc(L["short_intro"])+'</p></section><div class="grid">'+cards+'</div><h2>'+esc(L["order"])+'</h2><div class="card"><p>'+esc(L["order_text"])+'</p></div>')
-  W("rabbana",L["rabbana"]["h1"]+" | HolyQuraan",L["rabbana"]["intro"],rabbana_body(rabbana_items,lang,L["rabbana"]))
-  W("zakat",L["zakat"]["h1"]+" | HolyQuraan",L["zakat"]["intro"],zakat_body(L["zakat"]))
-  W("prayer",L["prayer"]["h1"]+" | HolyQuraan",L["prayer"]["intro"],prayer_body(L["prayer"]))
-  data=json.dumps(daily,ensure_ascii=False)
-  daily_body=('<section class="hero"><h1>'+esc(L["daily_h1"])+'</h1><p>'+esc(L["daily_intro"])+'</p><p class="meta" id="today"></p></section><label>Date<input id="date" type="date"></label><div id="out"></div><h2>Archive / Archiv / Archivo</h2><div id="archive"></div>'
-  '<script>var D='+data+';function idx(d){var s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/86400000)}function pick(d){var i=idx(d);return{v:D.verses[i%D.verses.length],u:D.duas[i%D.duas.length],n:D.names[i%D.names.length]}}'
-  'function card(x){return "<article class=card><p class=meta>"+x.ref+"</p><p class=ar lang=ar>"+x.ar+"</p><p class=tr>"+(x.tl||"")+"</p><p>"+x.tr+"</p>"+(x.audio?"<audio controls preload=none src="+x.audio+"></audio>":"")+"</article>"}'
-  'function show(d){var p=pick(d);document.getElementById("today").textContent=d.toDateString();document.getElementById("out").innerHTML=card(p.v)+card(p.u)+"<article class=card><p class=meta>"+p.n.number+"/99</p><p class=ar lang=ar>"+p.n.name+"</p><p class=big>"+p.n.transliteration+"</p><p>"+p.n.meaning+"</p></article>"}'
-  'var inp=document.getElementById("date"),now=new Date();inp.value=now.toISOString().slice(0,10);show(now);inp.addEventListener("change",function(){show(new Date(inp.value+"T12:00:00"))});'
-  'var rows="<table><tr><th>Date</th><th>Verse</th><th>Dua</th><th>Name</th></tr>";for(var k=-30;k<=7;k++){var d=new Date();d.setDate(d.getDate()+k);var p=pick(d);rows+="<tr><td>"+d.toDateString()+"</td><td>"+p.v.ref+"</td><td>"+p.u.ref+"</td><td>"+p.n.transliteration+"</td></tr>"}document.getElementById("archive").innerHTML=rows+"</table>";</script>')
-  W("daily",L["daily_h1"]+" | HolyQuraan",L["daily_intro"],daily_body)
-  letters="".join('<div class="card" style="text-align:center"><p class="ar" style="text-align:center" lang="ar">'+esc(a)+'</p><p><strong>'+esc(n)+'</strong><br>'+esc(snd)+'</p></div>' for a,n,snd in LETTERS)
-  words="".join('<tr><td class="ar" lang="ar">'+esc(a)+'</td><td>'+esc(t)+'</td><td>'+esc(m)+'</td><td>'+esc(note)+'</td></tr>' for a,t,m,note in WORDS)
-  W("arabic",L["arabic_h1"]+" | HolyQuraan",L["arabic_intro"],'<section class="hero"><h1>'+esc(L["arabic_h1"])+'</h1><p>'+esc(L["arabic_intro"])+'</p></section><div class="grid">'+letters+'</div><table><tr><th>Arabic</th><th>Transliteration</th><th>Meaning</th><th>Note</th></tr>'+words+'</table><div class="card"><p>'+esc(L["order_text"])+'</p><p><a class="btn" href="'+s["short"]+'">'+esc(L["nav"][1])+'</a><a class="btn" href="../memorize-quran.html">Hifz planner</a></p></div>')
+   L=LOC[lang]; s=L["slugs"]; nav=loc_nav(lang)
+   def W(key,title,desc,body):
+    path=lang+"/"+s[key]; write(path,page(path,title,desc,body,lang=lang,nav=nav,alternates=alternates(key)))
+   cards="".join('<div class="card"><h3><a href="../surah-'+x[1]+'.html">'+str(x[0])+'. '+esc(x[2])+' <span lang="ar">'+esc(x[3])+'</span></a></h3><p class="meta">'+str(x[5])+' '+esc(L["verses"])+' · '+esc(x[6])+'</p><p>'+esc(x[4])+'</p></div>' for x in surahs)
+   W("short",L["short_h1"]+" | HolyQuraan",L["short_intro"],'<section class="hero"><h1>'+esc(L["short_h1"])+'</h1><p>'+esc(L["short_intro"])+'</p></section><div class="grid">'+cards+'</div><h2>'+esc(L["order"])+'</h2><div class="card"><p>'+esc(L["order_text"])+'</p></div>')
+   W("rabbana",L["rabbana"]["h1"]+" | HolyQuraan",L["rabbana"]["intro"],rabbana_body(rabbana_items,lang,L["rabbana"]))
+   W("zakat",L["zakat"]["h1"]+" | HolyQuraan",L["zakat"]["intro"],zakat_body(L["zakat"]))
+   W("prayer",L["prayer"]["h1"]+" | HolyQuraan",L["prayer"]["intro"],prayer_body(L["prayer"]))
+   data=json.dumps(daily,ensure_ascii=False)
+   daily_body=('<section class="hero"><h1>'+esc(L["daily_h1"])+'</h1><p>'+esc(L["daily_intro"])+'</p><p class="meta" id="today"></p></section><label>Date<input id="date" type="date"></label><div id="out"></div><h2>Archive / Archiv / Archivo</h2><div id="archive"></div>'
+   '<script>var D='+data+';function idx(d){var s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/86400000)}function pick(d){var i=idx(d);return{v:D.verses[i%D.verses.length],u:D.duas[i%D.duas.length],n:D.names[i%D.names.length]}}'
+   'function card(x){return "<article class=card><p class=meta>"+x.ref+"</p><p class=ar lang=ar>"+x.ar+"</p><p class=tr>"+(x.tl||"")+"</p><p>"+x.tr+"</p>"+(x.audio?"<audio controls preload=none src="+x.audio+"></audio>":"")+"</article>"}'
+   'function show(d){var p=pick(d);document.getElementById("today").textContent=d.toDateString();document.getElementById("out").innerHTML=card(p.v)+card(p.u)+"<article class=card><p class=meta>"+p.n.number+"/99</p><p class=ar lang=ar>"+p.n.name+"</p><p class=big>"+p.n.transliteration+"</p><p>"+p.n.meaning+"</p></article>"}'
+   'var inp=document.getElementById("date"),now=new Date();inp.value=now.toISOString().slice(0,10);show(now);inp.addEventListener("change",function(){show(new Date(inp.value+"T12:00:00"))});'
+   'var rows="<table><tr><th>Date</th><th>Verse</th><th>Dua</th><th>Name</th></tr>";for(var k=-30;k<=7;k++){var d=new Date();d.setDate(d.getDate()+k);var p=pick(d);rows+="<tr><td>"+d.toDateString()+"</td><td>"+p.v.ref+"</td><td>"+p.u.ref+"</td><td>"+p.n.transliteration+"</td></tr>"}document.getElementById("archive").innerHTML=rows+"</table>";</script>')
+   W("daily",L["daily_h1"]+" | HolyQuraan",L["daily_intro"],daily_body)
+   letters="".join('<div class="card" style="text-align:center"><p class="ar" style="text-align:center" lang="ar">'+esc(a)+'</p><p><strong>'+esc(n)+'</strong><br>'+esc(snd)+'</p></div>' for a,n,snd in LETTERS)
+   words="".join('<tr><td class="ar" lang="ar">'+esc(a)+'</td><td>'+esc(t)+'</td><td>'+esc(m)+'</td><td>'+esc(note)+'</td></tr>' for a,t,m,note in WORDS)
+   W("arabic",L["arabic_h1"]+" | HolyQuraan",L["arabic_intro"],'<section class="hero"><h1>'+esc(L["arabic_h1"])+'</h1><p>'+esc(L["arabic_intro"])+'</p></section><div class="grid">'+letters+'</div><table><tr><th>Arabic</th><th>Transliteration</th><th>Meaning</th><th>Note</th></tr>'+words+'</table><div class="card"><p>'+esc(L["order_text"])+'</p><p><a class="btn" href="'+s["short"]+'">'+esc(L["nav"][1])+'</a><a class="btn" href="../memorize-quran.html">Hifz planner</a></p></div>')
