@@ -160,7 +160,7 @@ for lg in LANGS:
   +''.join(verses)+'</section><!--kahf-full:end-->')
  p=ROOT/SLUGS[lg]['kahf']; s=p.read_text(encoding='utf-8')
  s=re.sub(r'<!--kahf-full:start-->.*?<!--kahf-full:end-->','',s,flags=re.S)
- s=re.sub(r'<p[^>]*>[^<]*(?:English page|page anglaise|englischen Seite|página en inglés|version anglaise|englische Version|versión en inglés)[^<]*</p>','',s,flags=re.I)
+ s=re.sub(r'<p[^>]*>.*?(?:English page|page anglaise|englischen Seite|página en inglés|version anglaise|englische Version|versión en inglés|traduction anglaise|English translation|englische Übersetzung|traducción al inglés).*?</p>','',s,flags=re.I|re.S)
  for marker in ('</main>','<footer','</body>'):
   if marker in s: s=s.replace(marker,section+marker,1); break
  else: s+=section
@@ -243,8 +243,8 @@ var nav=header.querySelector('.hq-nav');nav.setAttribute('aria-label',t.primary)
 D.nav[lang].forEach(function(item){var a=document.createElement('a');a.href=item.href;a.textContent=item.label;nav.appendChild(a)});
 toggle.onclick=function(){toggle.setAttribute('aria-expanded',nav.classList.toggle('hq-open'))};
 document.body.insertBefore(header,document.body.firstChild);
-document.querySelectorAll('nav,footer').forEach(function(el){if(header.contains(el)||el.classList.contains('hq-footer'))return;
-if(/99 Names|Makkah Live|Madinah Live/.test(el.textContent||'')||el.tagName==='FOOTER')el.remove()});
+document.querySelectorAll('body>header,body>nav,nav,footer').forEach(function(el){if(header.contains(el)||el.classList.contains('hq-footer'))return;
+var al=el.getAttribute('aria-label')||'';if(el.tagName==='FOOTER'||(el.tagName==='HEADER'&&/HolyQuraan/.test(el.textContent||''))||/99 Names|Makkah Live|Madinah Live|English/.test(el.textContent||'')||['Main','Primary','Explore'].indexOf(al)>-1)el.remove()});
 document.querySelectorAll('a[href]').forEach(function(a){if(header.contains(a)||a.hreflang)return;
 var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(e){return}
 if(u.origin!==location.origin)return;var g=D.equiv[norm(u.pathname)];
