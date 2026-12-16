@@ -100,7 +100,7 @@ def fix_site(before):
      sec='<section id="remaining-short" style="max-width:1100px;margin:30px auto;padding:0 18px"><h2>Short surahs (Juz Amma)</h2><p>'+links+'</p><p><a href="short-surahs.html">All short surahs with audio and memorization order</a></p></section>'
      c=insert_before(c,sec,["</main>","<footer","</body>"]); save("surahs.html",c)
    for lang in LOC:
-    p=lang+"/index.html"
+    p=lang+"/"
     if os.path.exists(p):
      c=read(p)
      if "remaining-nav" not in c:
@@ -115,7 +115,7 @@ def build_index_sitemap():
     title=html.unescape(re.sub(r"<[^>]+>","",mt.group(1))).strip() if mt else path
     desc=html.unescape(md.group(1)).strip() if md else ""
     index.append({"title":title[:180],"desc":desc[:300],"url":path})
-    loc=BASE if path=="index.html" else BASE+path[:-10] if path.endswith("/index.html") else BASE+path
+    loc=BASE if path=="index.html" else BASE+path[:-10] if path.endswith("/") else BASE+path
     pri="1.0" if path=="index.html" else "0.8" if "/" not in path else "0.7"
     urls.append((loc,pri))
    index.sort(key=lambda x:x["url"])

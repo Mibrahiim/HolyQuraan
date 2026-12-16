@@ -77,7 +77,7 @@
     '<span class="hq-live"><i aria-hidden="true"></i>Live</span>' +
     '<button class="hq-toggle" type="button" aria-expanded="false" aria-controls="hq-nav-links">☰ ' + t.menu + '</button>' +
     '<nav id="hq-nav-links" aria-label="Primary">' + navLinks + '</nav>' +
-    '<div class="hq-langs" aria-label="Languages"><a href="/" hreflang="en">EN</a><a href="/ar.html" hreflang="ar">العربية</a><a href="/fr.html" hreflang="fr">FR</a><a href="/de.html" hreflang="de">DE</a><a href="/es.html" hreflang="es">ES</a></div>' +
+    '<div class="hq-langs" aria-label="Languages"><a href="/" hreflang="en">EN</a><a href="/ar/" hreflang="ar">العربية</a><a href="/fr/" hreflang="fr">FR</a><a href="/de/" hreflang="de">DE</a><a href="/es/" hreflang="es">ES</a></div>' +
     '</div>';
   document.body.insertBefore(header, document.body.firstChild);
   document.body.insertBefore(announcement, header);
