@@ -146,3 +146,13 @@ body.hq-home #remaining-nav{display:flex;flex-wrap:wrap;gap:.55rem;justify-conte
 body.hq-home #remaining-nav a{color:#dcefe4;text-decoration:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.5rem .9rem;font-weight:600;background:rgba(255,255,255,.05)}
 body.hq-home #remaining-nav a:hover{color:#f3d97b;border-color:rgba(243,217,123,.7)}
 @media(max-width:720px){body.hq-home nav.main{display:none}body.hq-home .hero{padding:2.8rem .5rem 2.6rem}body.hq-home .player{padding:.7rem}}
+
+/* Accessibility: contrast + touch targets (PageSpeed) */
+body.hq-home .sec-head p,body.hq-home .card p,body.hq-home .feature p,body.hq-home .panel p{color:#d3e6da}
+body.hq-home .lead-ar,body.hq-home .status{color:#c4e2d2}
+body.hq-home .arabic{opacity:.95}
+body.hq-home .langs a{padding:.55rem .75rem;min-height:2.75rem;display:inline-flex;align-items:center}
+body.hq-home .pill{padding:.7rem 1.1rem;min-height:2.75rem;display:inline-flex;align-items:center;gap:.35rem}
+body.hq-home .foot a{padding:.55rem 0;min-height:2.75rem;display:flex;align-items:center}
+body.hq-home nav.main a{min-height:2.75rem;display:inline-flex;align-items:center;gap:.35rem}
+body.hq-home .ch{min-height:2.75rem}
