@@ -1,509 +1,153 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Holy Quran Live Stream | القرآن الكريم بث مباشر</title>
-    
-    <meta name="description" content="استمع إلى القرآن الكريم بثًا مباشرًا على مدار الساعة: بث مكة المكرمة المرئي، وإذاعتا القاهرة والسعودية، وإذاعة ماهر المعيقلي، دون تسجيل.">
-    <link rel="canonical" href="https://holyquraan.live/"><link rel="alternate" hreflang="ar" href="https://holyquraan.live/"><link rel="alternate" hreflang="en" href="https://holyquraan.live/makkah-live.html"><link rel="alternate" hreflang="fr" href="https://holyquraan.live/fr/la-mecque-en-direct.html"><link rel="alternate" hreflang="de" href="https://holyquraan.live/de/mekka-live.html"><link rel="alternate" hreflang="es" href="https://holyquraan.live/es/la-meca-en-vivo.html"><link rel="alternate" hreflang="x-default" href="https://holyquraan.live/">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ar_AR">
-    <meta property="og:title" content="Holy Quran Live Stream | القرآن الكريم بث مباشر">
-    <meta property="og:description" content="بث مباشر للقرآن الكريم من مكة المكرمة وإذاعات القاهرة والسعودية وماهر المعيقلي على مدار الساعة.">
-    <meta property="og:url" content="https://holyquraan.live/">
-    <meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://holyquraan.live/og-image.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Holy Quran Live Stream - القرآن الكريم بث مباشر"><meta name="twitter:image" content="https://holyquraan.live/og-image.svg"><meta name="theme-color" content="#071a12"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://holyquraan.live/", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "name": "Holy Quran Live Stream", "alternateName": "القرآن الكريم بث مباشر", "url": "https://holyquraan.live/"}, "publisher": {"@type": "Organization", "name": "HolyQuraan", "url": "https://holyquraan.live/", "logo": "https://holyquraan.live/favicon.svg"}}</script>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Fonts: Google Fonts (Amiri for Arabic, Inter for English) -->
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Icons: Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a; /* Slate 900 */
-            color: #f8fafc;
-        }
-        .font-arabic {
-            font-family: 'Amiri', serif;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #1e293b; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #475569; 
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #64748b; 
-        }
-        
-        /* Audio Visualizer Animation */
-        .bar {
-            width: 6px;
-            background: #10b981;
-            border-radius: 9999px;
-            animation: bounce 1.2s infinite ease-in-out;
-        }
-        .bar:nth-child(2) { animation-delay: 0.1s; height: 40px; }
-        .bar:nth-child(3) { animation-delay: 0.2s; height: 50px; }
-        .bar:nth-child(4) { animation-delay: 0.3s; height: 35px; }
-        .bar:nth-child(5) { animation-delay: 0.4s; height: 45px; }
-        
-        @keyframes bounce {
-            0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
-            50% { transform: scaleY(1.2); opacity: 1; }
-        }
-
-        .active-channel {
-            background-color: #10b981; /* Emerald 500 */
-            color: white;
-            border-color: #10b981;
-        }
-
-        /* Ramadan Background Pattern */
-        .ramadan-pattern {
-            background-image: url("data:image/svg+xml,%3Csvg width='52' height='26' viewBox='0 0 52 26' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f59e0b' fill-opacity='0.03'%3E%3Cpath d='M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-        
-        audio {
-            width: 100%;
-            height: 40px;
-            border-radius: 8px;
-        }
-    </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.tailwindcss.com"><link rel="preconnect" href="https://unpkg.com"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Holy Quran Live Stream","alternateName":"القرآن الكريم بث مباشر","url":"https://holyquraan.live/","inLanguage":"ar","publisher":{"@id":"https://holyquraan.live/#org"}},{"@type":"Organization","@id":"https://holyquraan.live/#org","name":"HolyQuraan","url":"https://holyquraan.live/","logo":"https://holyquraan.live/favicon.svg"}]}</script></head>
-<body class="flex flex-col min-h-screen ramadan-pattern">
-
-    <!-- Navbar -->
-    <nav class="bg-slate-900/90 border-b border-slate-800 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-slate-900 shadow-lg shadow-amber-500/20">
-                        <i data-lucide="moon" class="w-6 h-6 fill-slate-900/20"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-lg font-bold text-amber-500 tracking-wide flex items-center gap-2">
-                            QuranLive
-                            <i data-lucide="star" class="w-3 h-3 text-amber-400 fill-amber-400"></i>
-                        </h1>
-                        <p class="text-xs text-emerald-400 font-arabic tracking-wider">القرآن الكريم بث مباشر</p>
-                    </div>
-                </div>
-                
-                <div class="flex items-center gap-2 bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20">
-                    <span class="relative flex h-2.5 w-2.5">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
-                    </span>
-                    <span class="text-xs font-semibold text-red-400 uppercase tracking-widest">Live</span>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Ramadan Greeting Banner -->
-    <div class="bg-gradient-to-r from-amber-900/40 via-emerald-900/40 to-amber-900/40 border-b border-amber-500/20 backdrop-blur-sm relative overflow-hidden">
-        <!-- Decorative subtle crescents -->
-        <i data-lucide="moon" class="absolute -left-4 -top-4 w-16 h-16 text-amber-500/10"></i>
-        <i data-lucide="moon" class="absolute -right-4 -bottom-4 w-16 h-16 text-emerald-500/10"></i>
-        
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 relative z-10">
-            <div class="flex items-center gap-2 text-amber-300">
-                <i data-lucide="star" class="w-4 h-4 fill-amber-300"></i>
-                <span class="font-arabic font-bold text-lg">رمضان كريم - تقبل الله طاعتكم</span>
-                <i data-lucide="star" class="w-4 h-4 fill-amber-300"></i>
-            </div>
-            <div class="hidden sm:block text-emerald-500/50">|</div>
-            <div class="text-emerald-300 text-sm font-medium tracking-wider uppercase">
-                Ramadan Kareem
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Content -->
-    <main class="flex-grow container mx-auto px-4 py-8 flex flex-col items-center relative z-10">
-        
-        <!-- ============================================== -->
-        <!-- Angelic Sadaqah Jariyah Dedication Section     -->
-        <!-- ============================================== -->
-        <div class="w-full max-w-4xl mb-10 relative group">
-            <!-- Ethereal ambient glow behind the card -->
-            <div class="absolute -inset-1 bg-gradient-to-r from-amber-600/0 via-amber-400/20 to-amber-600/0 rounded-3xl blur-xl opacity-70 transition duration-1000 group-hover:opacity-100"></div>
-            
-            <div class="relative px-6 py-8 md:py-10 rounded-2xl border border-amber-500/20 bg-slate-900/70 backdrop-blur-md text-center shadow-[0_0_40px_-10px_rgba(251,191,36,0.15)] overflow-hidden flex flex-col items-center justify-center">
-                
-                <!-- Delicate top light line -->
-                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-sm h-[1px] bg-gradient-to-r from-transparent via-amber-200/40 to-transparent"></div>
-                
-                <!-- Gentle spiritual icon -->
-                <div class="mb-5 relative">
-                    <div class="absolute inset-0 bg-amber-400 blur-xl opacity-30 rounded-full animate-pulse"></div>
-                    <i data-lucide="feather" class="w-7 h-7 text-amber-100/80 relative z-10"></i>
-                </div>
-
-                <p class="font-arabic text-xl md:text-2xl leading-loose text-slate-200 font-medium z-10">
-                    نهدي ثواب هذا الموقع صدقةً جاريةً إلى روح
-                </p>
-                
-                <!-- Glowing Names -->
-                <div class="my-4 space-y-2">
-                    <h2 class="font-arabic text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-400 to-amber-100 drop-shadow-[0_0_15px_rgba(251,191,36,0.5)] z-10">
-                        فريدة حامد صميدة
-                    </h2>
-                    <p class="font-arabic text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-400 to-amber-100 drop-shadow-[0_0_15px_rgba(251,191,36,0.5)] z-10">
-                        <span class="text-xl md:text-2xl font-normal text-slate-300 drop-shadow-none">ووالدها</span> 
-                        حامد محمد صميدة
-                    </p>
-                </div>
-
-                <!-- Prayer Footer -->
-                <div class="flex items-center gap-4 mt-3">
-                    <div class="w-16 h-[1px] bg-gradient-to-r from-transparent to-emerald-500/40"></div>
-                    <p class="font-arabic text-lg md:text-xl text-emerald-200/90 z-10">
-                        سائلين الله القبول والرحمة
-                    </p>
-                    <div class="w-16 h-[1px] bg-gradient-to-l from-transparent to-emerald-500/40"></div>
-                </div>
-
-                <!-- Delicate bottom light line -->
-                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/3 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/30 to-transparent"></div>
-            </div>
-        </div>
-        <!-- ============================================== -->
-
-        
-        <!-- Player Container -->
-        <div class="w-full max-w-4xl bg-slate-800 rounded-2xl overflow-hidden shadow-2xl shadow-amber-900/20 border border-slate-700">
-            
-            <!-- Video/Audio Area -->
-            <div id="player-screen" class="aspect-video w-full bg-black relative flex items-center justify-center">
-                <!-- Loading Spinner -->
-                <div id="loader" class="absolute inset-0 flex items-center justify-center z-0">
-                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500"></div>
-                </div>
-
-                <!-- Video Iframe -->
-                <!-- Note: Autoplay policies typically require the video to be muted to start automatically -->
-                <iframe 
-                    id="video-player"
-                    class="w-full h-full relative z-10" 
-                    src="" 
-                    title="Live Stream" 
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-
-                <!-- Audio Visualization (Hidden by default) -->
-                <div id="audio-visualizer" class="hidden absolute inset-0 z-20 bg-slate-900 flex-col items-center justify-center bg-[url('https://images.unsplash.com/photo-1597843702131-4876258d4a93?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center">
-                    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-                    <div class="relative z-10 text-center px-4 w-full max-w-lg">
-                        <div class="w-24 h-24 bg-gradient-to-br from-emerald-600/20 to-amber-600/20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-amber-500/40 relative">
-                            <i data-lucide="radio" class="w-10 h-10 text-amber-400"></i>
-                            <i data-lucide="moon" class="absolute -top-2 -right-2 w-6 h-6 text-amber-300 fill-amber-300/20"></i>
-                        </div>
-                        <h2 id="audio-title" class="text-2xl font-bold text-white mb-2 font-arabic">Quran Radio</h2>
-                        <p id="audio-subtitle" class="text-slate-300 mb-8">Live Audio Stream</p>
-                        
-                        <!-- Visualizer Bars -->
-                        <div class="flex items-end justify-center gap-1 h-12 mb-8">
-                            <div class="bar h-8"></div>
-                            <div class="bar h-12"></div>
-                            <div class="bar h-6"></div>
-                            <div class="bar h-10"></div>
-                            <div class="bar h-7"></div>
-                            <div class="bar h-11"></div>
-                            <div class="bar h-5"></div>
-                        </div>
-
-                        <!-- Native Audio Element -->
-                        <audio id="audio-player" controls preload="auto" class="w-full shadow-lg">
-                            Your browser does not support the audio element.
-                        </audio>
-                        
-                        <p class="text-xs text-slate-400 mt-4 opacity-70">
-                            If audio doesn't play automatically, please click the Play button.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Controls / Info -->
-            <div class="p-6 bg-slate-800">
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                    <div>
-                        <h2 id="current-channel-name" class="text-xl font-bold text-white flex items-center gap-2">
-                            <i data-lucide="tv" class="w-5 h-5 text-emerald-500"></i>
-                            Makkah Live
-                        </h2>
-                        <p class="text-slate-400 text-sm mt-1">Official Broadcast</p>
-                    </div>
-                    
-                    <div class="flex gap-2">
-                        <!-- Direct Link Button (Fallback) -->
-                        <a id="external-link" href="#" target="_blank" rel="noopener" class="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg transition-colors text-sm font-medium border border-slate-600">
-                            <i data-lucide="external-link" class="w-4 h-4"></i>
-                            <span>Watch on YouTube</span>
-                        </a>
-                        
-                        <button onclick="shareLink()" class="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors text-sm font-medium shadow-lg shadow-emerald-600/20">
-                            <i data-lucide="share-2" class="w-4 h-4"></i>
-                            <span>Share</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Channel Selector -->
-        <div class="w-full max-w-4xl mt-8">
-            <h3 class="text-slate-400 text-sm font-semibold uppercase tracking-wider mb-4 flex items-center gap-2">
-                <i data-lucide="list" class="w-4 h-4"></i> Select Channel / اختر القناة
-            </h3>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
-                <!-- Channel 1: Makkah Video -->
-                <button onclick="switchChannel('makkah')" id="btn-makkah" class="channel-btn active-channel p-4 rounded-xl border border-slate-700 bg-slate-800 hover:border-emerald-500 transition-all text-left group">
-                    <div class="flex items-start justify-between mb-2">
-                        <i data-lucide="video" class="w-5 h-5 group-hover:text-emerald-400 transition-colors"></i>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 text-emerald-400">HD Live</span>
-                    </div>
-                    <div class="font-bold text-lg mb-1">Makkah Live</div>
-                    <div class="font-arabic text-sm opacity-70">الحرم المكي مباشر</div>
-                </button>
-
-                <!-- Channel 2: Cairo Radio -->
-                <button onclick="switchChannel('radio_cairo')" id="btn-radio_cairo" class="channel-btn p-4 rounded-xl border border-slate-700 bg-slate-800 hover:border-emerald-500 transition-all text-left group text-slate-300 hover:text-white">
-                    <div class="flex items-start justify-between mb-2">
-                        <i data-lucide="radio" class="w-5 h-5 group-hover:text-emerald-400 transition-colors"></i>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 text-blue-400">Cairo FM</span>
-                    </div>
-                    <div class="font-bold text-lg mb-1">Quran Cairo</div>
-                    <div class="font-arabic text-sm opacity-70">إذاعة القرآن - القاهرة</div>
-                </button>
-
-                <!-- Channel 3: Saudi Radio -->
-                <button onclick="switchChannel('radio_saudi')" id="btn-radio_saudi" class="channel-btn p-4 rounded-xl border border-slate-700 bg-slate-800 hover:border-emerald-500 transition-all text-left group text-slate-300 hover:text-white">
-                    <div class="flex items-start justify-between mb-2">
-                        <i data-lucide="radio" class="w-5 h-5 group-hover:text-emerald-400 transition-colors"></i>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 text-blue-400">Saudi FM</span>
-                    </div>
-                    <div class="font-bold text-lg mb-1">Saudi Quran</div>
-                    <div class="font-arabic text-sm opacity-70">إذاعة القرآن - السعودية</div>
-                </button>
-
-                <!-- Channel 4: Specific Reciter -->
-                <button onclick="switchChannel('radio_maher')" id="btn-radio_maher" class="channel-btn p-4 rounded-xl border border-slate-700 bg-slate-800 hover:border-emerald-500 transition-all text-left group text-slate-300 hover:text-white">
-                    <div class="flex items-start justify-between mb-2">
-                        <i data-lucide="mic" class="w-5 h-5 group-hover:text-emerald-400 transition-colors"></i>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-black/30 text-blue-400">Reciter</span>
-                    </div>
-                    <div class="font-bold text-lg mb-1">Maher Al Muaiqly</div>
-                    <div class="font-arabic text-sm opacity-70">ماهر المعيقلي</div>
-                </button>
-
-            </div>
-        </div>
-
-        <!-- Additional Info -->
-        <div class="mt-12 text-center max-w-2xl px-4 relative">
-            <i data-lucide="moon" class="w-12 h-12 text-amber-500/10 absolute left-1/2 -top-8 -translate-x-1/2 fill-amber-500/5"></i>
-            <blockquote class="text-xl font-arabic leading-loose text-amber-100 mb-4 relative z-10">
-                "شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ"
-            </blockquote>
-            <p class="text-slate-400 text-sm relative z-10">
-                "The month of Ramadhan [is that] in which was revealed the Qur'an, a guidance for the people and clear proofs of guidance and criterion." (Surah Al-Baqarah, 2:185)
-            </p>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-slate-900 py-8 mt-8">
-        <div class="container mx-auto px-4 text-center">
-            <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 text-sm">                 <a href="about.html" class="text-slate-400 hover:text-emerald-400">About</a>                 <a href="privacy.html" class="text-slate-400 hover:text-emerald-400">Privacy</a>                 <a href="contact.html" class="text-slate-400 hover:text-emerald-400">Contact</a>                 <a href="guide.html" class="text-slate-400 hover:text-emerald-400">Guide</a>             <a href="channels.html" class="text-slate-400 hover:text-emerald-400">Channels</a><a href="readers.html" class="text-slate-400 hover:text-emerald-400">Readers</a><a href="faq.html" class="text-slate-400 hover:text-emerald-400">FAQ</a><a href="sources.html" class="text-slate-400 hover:text-emerald-400">Sources</a><a href="surahs.html" class="text-slate-400 hover:text-emerald-400">Surahs</a><a href="quranic-stories-comparative.html" class="text-slate-400 hover:text-emerald-400">Comparative Studies</a></nav>             <p class="text-slate-500 text-sm">
-                &copy; <script>document.write(new Date().getFullYear())</script> Holy Quran Live. 
-                <br>Stream sources are documented and verified where possible in <a href="sources.html" class="text-emerald-400 hover:text-emerald-300">Sources / المصادر</a>; rights remain with their owners and no official endorsement is claimed.
-                <br><span class="text-emerald-500/60 mt-2 block">Designed by Mohamed Ibrahim</span>
-            </p>
-        </div>
-    <nav aria-label="New pages" style="margin-top:16px;line-height:2"><a href="makkah-live.html">Makkah Live</a> · <a href="madinah-live.html">Madinah Live</a> · <a href="ayat-al-kursi.html">Ayat al-Kursi</a> · <a href="adhkar.html">Adhkar</a> · <a href="morning-adhkar.html">Morning Adhkar</a> · <a href="evening-adhkar.html">Evening Adhkar</a> · <a href="sleep-adhkar.html">Sleep Adhkar</a> · <a href="ramadan-2027.html">Ramadan 2027</a> · <a href="laylat-al-qadr.html">Laylat al-Qadr</a> · <a href="fr/la-mecque-en-direct.html" lang="fr">Français</a> · <a href="de/mekka-live.html" lang="de">Deutsch</a> · <a href="es/la-meca-en-vivo.html" lang="es">Español</a></nav></footer>
-
-    <!-- Toast Notification (Hidden by default) -->
-    <div id="toast" class="fixed bottom-6 right-6 bg-emerald-600 text-white px-6 py-3 rounded-lg shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 pointer-events-none">
-        <i data-lucide="check-circle" class="w-5 h-5"></i>
-        <span id="toast-message" class="font-medium text-sm">Link copied!</span>
-    </div>
-
-    <script>
-        // Initialize Icons
-        lucide.createIcons();
-
-        // Channels Configuration
-        const channels = {
-            makkah: {
-                type: 'video',
-                src: 'https://www.youtube.com/embed/IsJTAdC3-Jw?rel=0', 
-                external: 'https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live',
-                name: 'Makkah Live',
-                arabic: 'الحرم المكي مباشر'
-            },
-            radio_cairo: {
-                type: 'audio',
-                src: 'https://stream.radiojar.com/8s5u5tpdtwzuv', 
-                name: 'Quran Radio Cairo',
-                arabic: 'إذاعة القرآن الكريم - القاهرة'
-            },
-            radio_saudi: {
-                type: 'audio',
-                src: 'https://stream.radiojar.com/4wqre23fytzuv', 
-                name: 'Saudi Quran Radio',
-                arabic: 'إذاعة القرآن الكريم - السعودية'
-            },
-            radio_maher: {
-                type: 'audio',
-                src: 'https://qurango.net/radio/maher', 
-                name: 'Maher Al Muaiqly',
-                arabic: 'الشيخ ماهر المعيقلي'
-            }
-        };
-
-        // DOM Elements
-        const videoPlayer = document.getElementById('video-player');
-        const audioPlayer = document.getElementById('audio-player');
-        const audioVisualizer = document.getElementById('audio-visualizer');
-        const currentChannelName = document.getElementById('current-channel-name');
-        const audioTitle = document.getElementById('audio-title');
-        const audioSubtitle = document.getElementById('audio-subtitle');
-        const externalLink = document.getElementById('external-link');
-
-        function switchChannel(channelId) {
-            const channel = channels[channelId];
-            if (!channel) return;
-
-            // Reset UI states for buttons
-            document.querySelectorAll('.channel-btn').forEach(btn => {
-                btn.classList.remove('active-channel', 'text-white');
-                btn.classList.add('text-slate-300');
-            });
-            const activeBtn = document.getElementById(`btn-${channelId}`);
-            if(activeBtn) {
-                activeBtn.classList.add('active-channel');
-                activeBtn.classList.remove('text-slate-300');
-            }
-
-            // Update header info
-            currentChannelName.innerHTML = `
-                <i data-lucide="${channel.type === 'video' ? 'tv' : 'radio'}" class="w-5 h-5 text-emerald-500"></i>
-                ${channel.name}
-            `;
-            
-            // Toggle external link
-            if (channel.type === 'video') {
-                externalLink.href = channel.external;
-                externalLink.innerHTML = `<i data-lucide="external-link" class="w-4 h-4"></i> <span>Watch on YouTube</span>`;
-                externalLink.classList.remove('hidden');
-            } else {
-                externalLink.classList.add('hidden');
-            }
-            
-            // Re-render new icons
-            lucide.createIcons();
-
-            // Handle Media Switching
-            if (channel.type === 'video') {
-                audioPlayer.pause();
-                audioPlayer.src = ""; // Clean up audio source to save bandwidth
-                audioVisualizer.classList.add('hidden');
-                
-                videoPlayer.classList.remove('hidden');
-                // Set mute=0 so the stream begins unmuted
-                videoPlayer.src = channel.src + "&autoplay=1&mute=0"; 
-                
-            } else {
-                videoPlayer.src = ""; // Clean up video iframe
-                videoPlayer.classList.add('hidden');
-                
-                audioVisualizer.classList.remove('hidden');
-                audioVisualizer.classList.add('flex');
-                
-                audioTitle.innerText = channel.arabic;
-                audioSubtitle.innerText = channel.name;
-                
-                audioPlayer.src = channel.src;
-                
-                // Try to auto-play audio (will likely be blocked until user interacts)
-                const playPromise = audioPlayer.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(error => {
-                        console.info("Autoplay prevented by browser. Waiting for user interaction.");
-                        // The native audio controls are visible so the user can hit play manually
-                    });
-                }
-            }
-        }
-
-        // Custom Toast Notification Function (Replaces standard alert())
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').innerText = message;
-            
-            // Show toast
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            
-            // Hide after 3 seconds
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-
-        // Improved Clipboard Sharing
-        function shareLink() {
-            const currentUrl = window.location.href;
-            
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Holy Quran Live',
-                    text: 'Live Quran Stream & Radio',
-                    url: currentUrl
-                }).catch(console.error);
-            } else {
-                // Fallback for document copy (works better in iframes/older deployments)
-                const textArea = document.createElement("textarea");
-                textArea.value = currentUrl;
-                textArea.style.position = "fixed";
-                textArea.style.left = "-999999px";
-                textArea.style.top = "-999999px";
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                
-                try {
-                    document.execCommand('copy');
-                    showToast('Link copied to clipboard!');
-                } catch (err) {
-                    console.error('Failed to copy', err);
-                }
-                
-                textArea.remove();
-            }
-        }
-
-        // Default Load - Makkah Stream
-        window.addEventListener('DOMContentLoaded', () => {
-            switchChannel('makkah');
-        });
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holy Quran Live Stream | القرآن الكريم بث مباشر</title>
+<meta name="description" content="استمع إلى القرآن الكريم بثًا مباشرًا على مدار الساعة: بث مكة المكرمة، إذاعة القرآن من القاهرة، إذاعة القرآن السعودية، وقناة ماهر المعيقلي. صدقة جارية وتسجيلات تلاوة خالدة. Listen to the Holy Quran live 24/7 from Makkah, Cairo, Saudi Quran Radio and Maher Al-Muaiqly.">
+<link rel="canonical" href="https://holyquraan.live/">
+<link rel="alternate" hreflang="ar" href="https://holyquraan.live/">
+<link rel="alternate" hreflang="fr" href="https://holyquraan.live/fr/la-mecque-en-direct/">
+<link rel="alternate" hreflang="de" href="https://holyquraan.live/de/mekka-live/">
+<link rel="alternate" hreflang="es" href="https://holyquraan.live/es/la-meca-en-vivo/">
+<link rel="alternate" hreflang="x-default" href="https://holyquraan.live/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="Holy Quran Live Stream | القرآن الكريم بث مباشر">
+<meta property="og:description" content="بث مباشر للقرآن الكريم من مكة المكرمة وإذاعات القاهرة والسعودية وماهر المعيقلي على مدار الساعة. صدقة جارية.">
+<meta property="og:url" content="https://holyquraan.live/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://holyquraan.live/og-image.jpg">
+<meta name="theme-color" content="#071a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071a14;--card:#102e22;--card2:#14382a;--line:#ffffff1f;--text:#f7f3e8;--muted:#c9d6cd;--gold:#d8b45a;--gold2:#f0d48a;--radius:20px;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#1d5c43 0,transparent 60%),radial-gradient(700px 420px at 0 8%,#3a2f12 0,transparent 55%),var(--bg);color:var(--text);line-height:1.65}
+a{color:inherit}.ar{font-family:Amiri,serif}.wrap{width:min(var(--max),100% - 2rem);margin-inline:auto}.skip{position:absolute;inset-inline-start:1rem;top:-4rem;background:var(--gold);color:#111;padding:.6rem 1rem;border-radius:0 0 12px 12px;z-index:99;font-weight:700}.skip:focus{top:0}:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;z-index:50;background:#071a14e8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;gap:1rem;min-height:68px}.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:800;font-size:1.15rem;white-space:nowrap}.brand .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#17301f;font-size:1.25rem}.brand small{display:block;color:var(--gold2);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+nav.main{margin-inline-start:auto;display:flex;gap:.25rem}nav.main a,.langs a{text-decoration:none;padding:.55rem .7rem;border-radius:999px;font-size:.93rem;color:var(--muted)}nav.main a:hover,.langs a:hover{background:#ffffff14;color:#fff}.langs{display:flex;gap:.1rem;border-inline-start:1px solid var(--line);padding-inline-start:.5rem}.langs a{font-weight:700;font-size:.8rem;padding:.5rem .45rem}.menu-btn{display:none;margin-inline-start:auto;background:var(--card2);color:#fff;border:1px solid var(--line);border-radius:12px;min-width:48px;min-height:48px;font-size:1.3rem;cursor:pointer}
+.mobile{display:none;border-top:1px solid var(--line);padding:1rem 0 1.4rem}.mobile.open{display:block}.mobile h2{font-size:.8rem;letter-spacing:.12em;color:var(--gold2);margin:1rem 0 .4rem}.mobile .grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.mobile a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;text-decoration:none;min-height:48px}
+.hero{padding:2.6rem 0 1.6rem;text-align:center}.live-badge{display:inline-flex;align-items:center;gap:.5rem;background:#e6394622;border:1px solid #e6394655;color:#ffb3ba;padding:.35rem .9rem;border-radius:999px;font-weight:800;letter-spacing:.12em;font-size:.78rem}.dot{width:9px;height:9px;border-radius:50%;background:#ff4757;animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.15;margin:.9rem 0 .4rem}.hero .en{color:var(--gold2);font-weight:700}.lead{max-width:760px;margin:.7rem auto 0;color:var(--muted);font-size:1.06rem}.ramadan{display:inline-block;margin-top:1.1rem;background:linear-gradient(90deg,#14382a,#1d5c43);border:1px solid #d8b45a66;padding:.6rem 1.1rem;border-radius:999px;text-decoration:none}.ramadan b{color:var(--gold2)}
+.player{margin:1.8rem auto 0;max-width:920px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:1rem;box-shadow:0 30px 70px #0008;text-align:start}.frame{aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden}.frame iframe{width:100%;height:100%;border:0;display:block}.audio-stage{display:none;aspect-ratio:16/9;border-radius:18px;background:radial-gradient(circle at 50% 35%,#2fbf8f33,transparent 55%),#0a2017;place-items:center;text-align:center;padding:1rem}.audio-stage.on{display:grid}.audio-stage .big{font-size:3.2rem}.audio-stage p{color:var(--muted);margin:.2rem}
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.9rem}.ch{background:#ffffff0d;border:1px solid var(--line);color:var(--text);border-radius:16px;padding:.8rem .5rem;cursor:pointer;min-height:64px;font:inherit}.ch span{display:block;font-size:1.25rem}.ch small{color:var(--muted);display:block;font-size:.72rem}.ch[aria-pressed="true"]{background:linear-gradient(145deg,#1d5c43,#14382a);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.status{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-top:.9rem;color:var(--muted);font-size:.92rem}.status a{color:var(--gold2)}
+.dedication{max-width:920px;margin:1rem auto 0;text-align:center;color:var(--muted)}.dedication .ar{font-size:1.25rem;color:var(--text)}
+section{padding:2.4rem 0 .6rem}.sec-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}.sec-head h2{margin:0;font-size:clamp(1.6rem,4vw,2.3rem)}.sec-head p{margin:.2rem 0 0;color:var(--muted)}.sec-head a{color:var(--gold2);white-space:nowrap;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.card{display:block;text-decoration:none;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#d8b45a88}.card .icon{font-size:1.9rem}.card h3{margin:.55rem 0 .25rem;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.93rem}.card .go{color:var(--gold2);font-weight:700;font-size:.88rem}
+.pills{display:flex;flex-wrap:wrap;gap:.55rem}.pills a{text-decoration:none;background:var(--card);border:1px solid var(--line);padding:.65rem 1rem;border-radius:999px;min-height:48px;display:inline-flex;align-items:center}.pills a:hover{border-color:var(--gold)}
+.feature{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem}.panel{background:linear-gradient(135deg,#14382a,#0e2a1f);border:1px solid #d8b45a55;border-radius:24px;padding:1.6rem}.panel h3{margin:.2rem 0;font-size:1.5rem}.panel p{color:var(--muted)}.btn{display:inline-block;background:var(--gold);color:#17301f;font-weight:800;text-decoration:none;padding:.75rem 1.3rem;border-radius:999px;min-height:48px}.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.lang-links{list-style:none;padding:0;margin:.8rem 0 0}.lang-links li{margin:.35rem 0}.lang-links a{color:var(--muted)}.lang-links a:hover{color:#fff}
+.verse{text-align:center;padding:2.6rem 1rem}.verse .ar{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.9}.verse p{color:var(--muted)}
+footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;padding:2.4rem 0}.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:1.6rem}footer h2{font-size:1rem;color:var(--gold2)}footer ul{list-style:none;padding:0;margin:0}footer li{margin:.45rem 0}footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}.copy{text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:2rem;padding-top:1.2rem;font-size:.9rem}
+@media(max-width:900px){nav.main,.langs{display:none}.menu-btn{display:block}.cards{grid-template-columns:repeat(2,1fr)}.channels{grid-template-columns:repeat(2,1fr)}.feature,.foot{grid-template-columns:1fr 1fr}.lang-grid{grid-template-columns:1fr!important}}
+@media(max-width:540px){.cards{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.hero{padding-top:1.6rem}.player{padding:.65rem;border-radius:20px}.sec-head{align-items:start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#live">تخطَّ إلى البث المباشر · Skip to live stream</a>
+<header>
+<div class="wrap bar">
+<a class="brand" href="/" aria-label="HolyQuraan.live — الرئيسية"><span class="mark" aria-hidden="true">☪</span><span>القرآن الكريم<small dir="ltr">Quran Live 24/7</small></span></a>
+<nav class="main" aria-label="التنقل الرئيسي">
+<a href="#live">البث المباشر</a><a href="/makkah-live/">مكة</a><a href="/madinah-live/">المدينة</a><a href="/surahs/">السور</a><a href="/adhkar/">الأذكار</a><a href="/ramadan-2027/">رمضان</a><a href="/quranic-stories-comparative/">قصص مقارنة</a><a href="/faq/">الأسئلة</a>
+</nav>
+<nav class="langs" aria-label="Languages">
+<a href="/" hreflang="ar" aria-current="page">AR</a><a href="/fr/la-mecque-en-direct/" hreflang="fr" lang="fr">FR</a><a href="/de/mekka-live/" hreflang="de" lang="de">DE</a><a href="/es/la-meca-en-vivo/" hreflang="es" lang="es">ES</a>
+</nav>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="فتح القائمة">☰</button>
+</div>
+<div class="mobile wrap" id="mobileMenu">
+<h2>البث والقنوات</h2><div class="grid"><a href="#live">🔴 البث المباشر</a><a href="/makkah-live/">🕋 مكة المكرمة</a><a href="/madinah-live/">🕌 المدينة المنورة</a><a href="/channels/">📻 كل القنوات</a><a href="/readers/">🎙️ القرّاء</a><a href="/guide/">📖 الدليل</a></div>
+<h2>القرآن والأذكار</h2><div class="grid"><a href="/surahs/">📜 السور</a><a href="/ayat-al-kursi/">✨ آية الكرسي</a><a href="/adhkar/">🤲 الأذكار</a><a href="/morning-adhkar/">🌅 أذكار الصباح</a><a href="/evening-adhkar/">🌇 أذكار المساء</a><a href="/sleep-adhkar/">🌙 أذكار النوم</a></div>
+<h2>رمضان والمزيد</h2><div class="grid"><a href="/ramadan-2027/">🌙 رمضان 2027</a><a href="/laylat-al-qadr/">⭐ ليلة القدر</a><a href="/quranic-stories-comparative/">📚 قصص مقارنة</a><a href="/sources/">🔎 المصادر</a><a href="/faq/">❓ الأسئلة الشائعة</a><a href="/about/">ℹ️ عن الموقع</a></div>
+<h2>اللغات · Languages</h2><div class="grid"><a href="/" lang="ar">العربية</a><a href="/fr/la-mecque-en-direct/" lang="fr">Français</a><a href="/de/mekka-live/" lang="de">Deutsch</a><a href="/es/la-meca-en-vivo/" lang="es">Español</a></div>
+</div>
+</header>
+<main class="wrap">
+<div class="hero" id="live">
+<span class="live-badge"><span class="dot" aria-hidden="true"></span>LIVE · بث مباشر ٢٤/٧</span>
+<h1 class="ar">القرآن الكريم بث مباشر</h1>
+<p class="en" dir="ltr" lang="en">Holy Quran Live Stream — 24/7 from Makkah &amp; Madinah</p>
+<p class="lead">استمع وشاهد تلاوة القرآن الكريم على مدار الساعة من مكة المكرمة والمدينة المنورة وإذاعات القرآن، مع سور وأذكار وصفحات رمضان بلغات متعددة — مجانًا وبدون تسجيل.</p>
+<a class="ramadan" href="/ramadan-2027/">🌙 <b>رمضان 2027</b> · العدّ التنازلي وليلة القدر والأدعية ←</a>
+<div class="player">
+<div class="frame" id="videoStage"><iframe id="yt" title="بث مكة المكرمة المباشر — Makkah live stream" src="https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&amp;playsinline=1" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="audio-stage" id="audioStage" role="status"><div><div class="big" aria-hidden="true">📻</div><p class="ar" id="audioName" style="font-size:1.5rem;color:var(--text)"></p><p>إذاعة صوتية مباشرة · Live audio radio</p></div></div>
+<audio id="radio" preload="none"></audio>
+<div class="channels" role="group" aria-label="اختيار قناة البث">
+<button class="ch" data-ch="makkah" aria-pressed="true"><span aria-hidden="true">🕋</span>مكة المكرمة<small dir="ltr">Makkah Live</small></button>
+<button class="ch" data-ch="cairo" aria-pressed="false"><span aria-hidden="true">📻</span>إذاعة القاهرة<small dir="ltr">Cairo Quran Radio</small></button>
+<button class="ch" data-ch="saudi" aria-pressed="false"><span aria-hidden="true">🇸🇦</span>إذاعة السعودية<small dir="ltr">Saudi Quran Radio</small></button>
+<button class="ch" data-ch="maher" aria-pressed="false"><span aria-hidden="true">🎙️</span>ماهر المعيقلي<small dir="ltr">Maher Al-Muaiqly</small></button>
+</div>
+<div class="status"><span id="nowPlaying" aria-live="polite">▶ الآن: بث مكة المكرمة المباشر</span><a href="https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live" target="_blank" rel="noopener">المشاهدة على يوتيوب ↗</a></div>
+</div>
+<div class="dedication"><p class="ar">صدقة جارية عن روح المرحوم بإذن الله <strong>محمد إبراهيم علي</strong>، والمرحومة بإذن الله <strong>علياء محمد علي الشال</strong>، وعن أرواح جميع موتى المسلمين.</p><p dir="ltr" lang="en">A continuing charity (sadaqah jariyah) — may Allah have mercy on them and on all deceased Muslims.</p></div>
+</div>
+<section aria-labelledby="explore-h"><div class="sec-head"><div><h2 id="explore-h">استكشف الموقع</h2><p>كل الأقسام في مكان واحد · Explore all sections</p></div></div>
+<div class="cards">
+<a class="card" href="/makkah-live/"><span class="icon" aria-hidden="true">🕋</span><h3>مكة المكرمة مباشر</h3><p>بث الحرم المكي على مدار الساعة.</p><span class="go">شاهد الآن ←</span></a>
+<a class="card" href="/madinah-live/"><span class="icon" aria-hidden="true">🕌</span><h3>المدينة المنورة مباشر</h3><p>بث المسجد النبوي الشريف.</p><span class="go">شاهد الآن ←</span></a>
+<a class="card" href="/surahs/"><span class="icon" aria-hidden="true">📜</span><h3>سور القرآن</h3><p>أشهر السور: الكهف، يس، الملك وغيرها.</p><span class="go">تصفح السور ←</span></a>
+<a class="card" href="/ayat-al-kursi/"><span class="icon" aria-hidden="true">✨</span><h3>آية الكرسي</h3><p>أعظم آية في كتاب الله وفضلها.</p><span class="go">اقرأ واستمع ←</span></a>
+<a class="card" href="/adhkar/"><span class="icon" aria-hidden="true">🤲</span><h3>الأذكار</h3><p>أذكار الصباح والمساء والنوم.</p><span class="go">ابدأ الذكر ←</span></a>
+<a class="card" href="/ramadan-2027/"><span class="icon" aria-hidden="true">🌙</span><h3>رمضان 2027</h3><p>العدّ التنازلي والأدعية وليلة القدر.</p><span class="go">استعد لرمضان ←</span></a>
+<a class="card" href="/quranic-stories-comparative/"><span class="icon" aria-hidden="true">📚</span><h3>قصص قرآنية مقارنة</h3><p>قصص الأنبياء بين القرآن والكتب السماوية.</p><span class="go">اقرأ المقارنة ←</span></a>
+<a class="card" href="/channels/"><span class="icon" aria-hidden="true">📻</span><h3>القنوات والقرّاء</h3><p>كل قنوات البث وأصوات القرّاء.</p><span class="go">كل القنوات ←</span></a>
+</div></section>
+<section aria-labelledby="surahs-h"><div class="sec-head"><div><h2 id="surahs-h">سور مختارة</h2><p>استمع واقرأ أشهر سور القرآن الكريم</p></div><a href="/surahs/">كل السور ←</a></div>
+<div class="pills"><a href="/surah-al-fatiha/">الفاتحة</a><a href="/surah-al-baqarah/">البقرة</a><a href="/surah-al-kahf/">الكهف</a><a href="/surah-ya-sin/">يس</a><a href="/surah-ar-rahman/">الرحمن</a><a href="/surah-al-waqiah/">الواقعة</a><a href="/surah-al-mulk/">الملك</a><a href="/surah-al-ikhlas/">الإخلاص</a><a href="/surah-al-falaq/">الفلق</a><a href="/surah-an-nas/">الناس</a><a href="/ayat-al-kursi/">آية الكرسي</a></div></section>
+<section aria-labelledby="adhkar-h"><div class="sec-head"><div><h2 id="adhkar-h">الأذكار اليومية</h2><p>حصّن يومك وليلتك بالذكر</p></div><a href="/adhkar/">كل الأذكار ←</a></div>
+<div class="cards">
+<a class="card" href="/morning-adhkar/"><span class="icon" aria-hidden="true">🌅</span><h3>أذكار الصباح</h3><p>ابدأ يومك بحفظ الله وبركته.</p><span class="go">اقرأ الآن ←</span></a>
+<a class="card" href="/evening-adhkar/"><span class="icon" aria-hidden="true">🌇</span><h3>أذكار المساء</h3><p>اختم يومك بالطمأنينة والسكينة.</p><span class="go">اقرأ الآن ←</span></a>
+<a class="card" href="/sleep-adhkar/"><span class="icon" aria-hidden="true">🌙</span><h3>أذكار النوم</h3><p>أدعية وأذكار قبل النوم.</p><span class="go">اقرأ الآن ←</span></a>
+<a class="card" href="/ayat-al-kursi/"><span class="icon" aria-hidden="true">🛡️</span><h3>آية الكرسي</h3><p>حفظ من الله حتى تصبح.</p><span class="go">اقرأ الآن ←</span></a>
+</div></section>
+<section aria-labelledby="ramadan-h"><div class="feature">
+<div class="panel"><span aria-hidden="true" style="font-size:2rem">🌙</span><h3 id="ramadan-h">رمضان 2027 وليلة القدر</h3><p>موعد رمضان المتوقع، العدّ التنازلي، أدعية العشر الأواخر، وعلامات ليلة القدر التي هي خير من ألف شهر.</p><p><a class="btn" href="/ramadan-2027/">صفحة رمضان</a> <a class="btn ghost" href="/laylat-al-qadr/">ليلة القدر</a></p></div>
+<div class="panel"><span aria-hidden="true" style="font-size:2rem">📚</span><h3>قصص قرآنية مقارنة</h3><p>دراسة مقارنة لقصص الأنبياء في القرآن الكريم والكتب السماوية السابقة، بمصادر موثقة.</p><p><a class="btn" href="/quranic-stories-comparative/">ابدأ القراءة</a> <a class="btn ghost" href="/sources/">المصادر</a></p></div>
+</div></section>
+<section aria-labelledby="lang-h"><div class="sec-head"><div><h2 id="lang-h">بلغات العالم</h2><p dir="ltr" lang="en">Quran live, surahs, adhkar &amp; Ramadan in your language</p></div></div>
+<div class="cards lang-grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="card"><span class="icon" aria-hidden="true">🇫🇷</span><h3 lang="fr">Français</h3><ul class="lang-links"><li><a href="/fr/la-mecque-en-direct/" lang="fr">La Mecque en direct</a></li><li><a href="/fr/sourate-al-kahf/" lang="fr">Sourate Al-Kahf</a></li><li><a href="/fr/ayat-al-kursi/" lang="fr">Ayat al-Kursi</a></li><li><a href="/fr/adhkar/" lang="fr">Adhkar</a></li><li><a href="/fr/ramadan-2027/" lang="fr">Ramadan 2027</a></li></ul></div>
+<div class="card"><span class="icon" aria-hidden="true">🇩🇪</span><h3 lang="de">Deutsch</h3><ul class="lang-links"><li><a href="/de/mekka-live/" lang="de">Mekka live</a></li><li><a href="/de/sure-al-kahf/" lang="de">Sure Al-Kahf</a></li><li><a href="/de/ayat-al-kursi/" lang="de">Ayat al-Kursi</a></li><li><a href="/de/adhkar/" lang="de">Adhkar</a></li><li><a href="/de/ramadan-2027/" lang="de">Ramadan 2027</a></li></ul></div>
+<div class="card"><span class="icon" aria-hidden="true">🇪🇸</span><h3 lang="es">Español</h3><ul class="lang-links"><li><a href="/es/la-meca-en-vivo/" lang="es">La Meca en vivo</a></li><li><a href="/es/sura-al-kahf/" lang="es">Sura Al-Kahf</a></li><li><a href="/es/ayat-al-kursi/" lang="es">Ayat al-Kursi</a></li><li><a href="/es/adhkar/" lang="es">Adhkar</a></li><li><a href="/es/ramadan-2027/" lang="es">Ramadán 2027</a></li></ul></div>
+</div></section>
+<div class="verse"><p class="ar">﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ وَيُبَشِّرُ الْمُؤْمِنِينَ﴾</p><p>سورة الإسراء — الآية ٩ · <span dir="ltr" lang="en">Indeed, this Qur’an guides to that which is most suitable. (17:9)</span></p></div>
+<section aria-labelledby="about-h"><div class="panel"><h3 id="about-h">عن HolyQuraan.live</h3><p>منصة مجانية لبث القرآن الكريم مباشرة على مدار الساعة من مكة المكرمة والمدينة المنورة، وإذاعة القرآن من القاهرة، وإذاعة القرآن السعودية، وتلاوات الشيخ ماهر المعيقلي. تجد أيضًا سورًا مختارة، وأذكار الصباح والمساء والنوم، وآية الكرسي، وصفحات رمضان وليلة القدر، وقصصًا قرآنية مقارنة — بالعربية والفرنسية والألمانية والإسبانية.</p><p dir="ltr" lang="en" style="text-align:left">A free 24/7 Holy Quran live stream from Makkah and Madinah, plus Cairo and Saudi Quran radio, selected surahs, daily adhkar, Ramadan pages and comparative Quranic stories — in Arabic, French, German and Spanish.</p><p><a class="btn ghost" href="/guide/">دليل الاستخدام</a> <a class="btn ghost" href="/faq/">الأسئلة الشائعة</a> <a class="btn ghost" href="/about/">عن الموقع</a></p></div></section>
+</main>
+<footer><div class="wrap">
+<div class="foot">
+<div><a class="brand" href="/"><span class="mark" aria-hidden="true">☪</span><span>القرآن الكريم<small dir="ltr">HolyQuraan.live</small></span></a><p style="color:var(--muted)">بث مباشر للقرآن الكريم على مدار الساعة — صدقة جارية.</p></div>
+<nav aria-label="البث"><h2>البث المباشر</h2><ul><li><a href="/makkah-live/">مكة المكرمة</a></li><li><a href="/madinah-live/">المدينة المنورة</a></li><li><a href="/channels/">القنوات</a></li><li><a href="/readers/">القرّاء</a></li></ul></nav>
+<nav aria-label="المحتوى"><h2>المحتوى</h2><ul><li><a href="/surahs/">السور</a></li><li><a href="/adhkar/">الأذكار</a></li><li><a href="/ramadan-2027/">رمضان 2027</a></li><li><a href="/laylat-al-qadr/">ليلة القدر</a></li><li><a href="/quranic-stories-comparative/">قصص مقارنة</a></li></ul></nav>
+<nav aria-label="الموقع"><h2>الموقع</h2><ul><li><a href="/about/">عن الموقع</a></li><li><a href="/guide/">الدليل</a></li><li><a href="/faq/">الأسئلة الشائعة</a></li><li><a href="/sources/">المصادر</a></li><li><a href="/privacy/">الخصوصية</a></li><li><a href="/contact/">اتصل بنا</a></li></ul></nav>
+</div>
+<p class="copy">© <span id="year">2026</span> HolyQuraan.live · <span dir="ltr" lang="en">Holy Quran Live Stream 24/7</span> · <a href="/fr/la-mecque-en-direct/" lang="fr">Français</a> · <a href="/de/mekka-live/" lang="de">Deutsch</a> · <a href="/es/la-meca-en-vivo/" lang="es">Español</a></p>
+</div></footer>
+<script>
+(function(){
+var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
+btn.addEventListener('click',function(){var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');btn.textContent=open?'✕':'☰';});
+menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰';}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();}});
+var streams={cairo:{url:'https://stream.radiojar.com/8s5u5tpdtwzuv',name:'إذاعة القرآن الكريم من القاهرة'},saudi:{url:'https://stream.radiojar.com/4wqre23fytzuv',name:'إذاعة القرآن الكريم السعودية'},maher:{url:'https://qurango.net/radio/maher',name:'الشيخ ماهر المعيقلي'}};
+var radio=document.getElementById('radio'),video=document.getElementById('videoStage'),stage=document.getElementById('audioStage'),now=document.getElementById('nowPlaying'),audioName=document.getElementById('audioName');
+document.querySelectorAll('.ch').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.ch').forEach(function(x){x.setAttribute('aria-pressed','false');});
+b.setAttribute('aria-pressed','true');
+var ch=b.getAttribute('data-ch');
+if(ch==='makkah'){radio.pause();radio.removeAttribute('src');stage.classList.remove('on');video.style.display='';now.textContent='▶ الآن: بث مكة المكرمة المباشر';}
+else{video.style.display='none';stage.classList.add('on');audioName.textContent=streams[ch].name;now.textContent='▶ الآن: '+streams[ch].name;radio.src=streams[ch].url;radio.play().catch(function(){now.textContent='اضغط مرة أخرى لتشغيل '+streams[ch].name;});}
+});});
+document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
