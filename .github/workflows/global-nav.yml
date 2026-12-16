@@ -6,6 +6,7 @@ on:
     paths:
       - '**.html'
       - 'assets/global-nav.js'
+      - 'sitemap.xml'
       - '.github/workflows/global-nav.yml'
   workflow_dispatch:
 
@@ -21,38 +22,47 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inject global navigation into every page except the homepage
+      - name: Normalize page URLs and inject global navigation
         run: |
           python3 - <<'PY'
-          import os
+          import os, re
+          # GitHub Pages serves these pages as .html files; clean trailing-slash URLs 404.
+          href_re = re.compile(r'href=(["\'])/([a-z0-9][a-z0-9\-/]*)/\1')
+          js_re = re.compile(r'(["\'])/([a-z0-9][a-z0-9\-/]*)/\1')
+          loc_re = re.compile(r'(<loc>https://holyquraan\.live/[a-z0-9][a-z0-9\-/]*)/</loc>')
           tag = '<script src="/assets/global-nav.js" defer></script>'
           changed = []
           for root, dirs, files in os.walk('.'):
               dirs[:] = [d for d in dirs if d != '.git']
               for name in files:
-                  if not name.endswith('.html'):
-                      continue
                   path = os.path.join(root, name)
-                  if os.path.normpath(path) == 'index.html':
+                  norm = os.path.normpath(path)
+                  if name.endswith('.html'):
+                      with open(path, encoding='utf-8') as f:
+                          html = f.read()
+                      new = href_re.sub(r'href=\1/\2.html\1', html)
+                      if norm != 'index.html' and 'global-nav.js' not in new and '</body>' in new:
+                          new = new.rsplit('</body>', 1)[0] + tag + '\n</body>' + new.rsplit('</body>', 1)[1]
+                  elif norm in ('assets/global-nav.js', 'sitemap.xml'):
+                      with open(path, encoding='utf-8') as f:
+                          html = f.read()
+                      new = js_re.sub(r'\1/\2.html\1', html) if norm.endswith('.js') else loc_re.sub(r'\1.html</loc>', html)
+                  else:
                       continue
-                  with open(path, encoding='utf-8') as f:
-                      html = f.read()
-                  if 'global-nav.js' in html or '</body>' not in html:
-                      continue
-                  html = html.rsplit('</body>', 1)[0] + tag + '\n</body>' + html.rsplit('</body>', 1)[1]
-                  with open(path, 'w', encoding='utf-8') as f:
-                      f.write(html)
-                  changed.append(path)
+                  if new != html:
+                      with open(path, 'w', encoding='utf-8') as f:
+                          f.write(new)
+                      changed.append(path)
           print('Updated:', changed)
           PY
-      - name: Commit injected navigation
+      - name: Commit navigation and URL fixes
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           if git diff --cached --quiet; then
-            echo 'Global navigation already present on all pages.'
+            echo 'Global navigation and URLs already up to date.'
             exit 0
           fi
-          git commit -m 'Add global navigation to all pages'
+          git commit -m 'Add global navigation and fix page URLs'
           git push
