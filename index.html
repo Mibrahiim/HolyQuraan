@@ -144,7 +144,7 @@ var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileM
 btn.addEventListener('click',function(){var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');btn.textContent=open?'✕':'☰';});
 menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰';}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();}});
-var streams={cairo:{url:'https://stream.radiojar.com/8s5u5tpdtwzuv',name:'إذاعة القرآن الكريم من القاهرة'},saudi:{url:'https://stream.radiojar.com/4wqre23fytzuv',name:'إذاعة القرآن الكريم السعودية'},maher:{url:'https://qurango.net/radio/maher',name:'الشيخ ماهر المعيقلي'}};
+var streams={cairo:{url:'https://stream.radiojar.com/8s5u5tpdtwzuv',name:'Cairo Radio'},saudi:{url:'https://stream.radiojar.com/4wqre23fytzuv',name:'إذاعة القرآن الكريم السعودية'},maher:{url:'https://qurango.net/radio/maher',name:'الشيخ ماهر المعيقلي'}};
 var radio=document.getElementById('radio'),video=document.getElementById('videoStage'),stage=document.getElementById('audioStage'),now=document.getElementById('nowPlaying'),audioName=document.getElementById('audioName');
 document.querySelectorAll('.ch').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.ch').forEach(function(x){x.setAttribute('aria-pressed','false');});
