@@ -1,0 +1,66 @@
+name: SEO patch (one-time)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply technical SEO fixes
+        run: |
+          python3 <<'PY'
+          import glob, json, re
+          BASE='https://holyquraan.live'
+          IMG='<meta property="og:image" content="'+BASE+'/og-image.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Holy Quran Live Stream - القرآن الكريم بث مباشر"><meta name="twitter:image" content="'+BASE+'/og-image.svg"><meta name="theme-color" content="#071a12"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/site.webmanifest">'
+          def schema(url):
+              d={'@context':'https://schema.org','@type':'WebPage','url':url,'inLanguage':'ar','isPartOf':{'@type':'WebSite','name':'Holy Quran Live Stream','alternateName':'القرآن الكريم بث مباشر','url':BASE+'/'},'publisher':{'@type':'Organization','name':'HolyQuraan','url':BASE+'/','logo':BASE+'/favicon.svg'}}
+              return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
+          OLD={'about.html','contact.html','privacy.html'}
+          FOOT='<nav aria-label="روابط رئيسية" style="text-align:center;padding:24px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a href="/">الرئيسية</a><a href="/channels.html">القنوات</a><a href="/surahs.html">السور</a><a href="/readers.html">القراء</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/guide.html">الدليل</a></nav>'
+          for f in sorted(glob.glob('*.html')):
+              if f=='404.html': continue
+              s=open(f,encoding='utf-8').read(); o=s
+              url=BASE+'/' if f=='index.html' else BASE+'/'+f
+              s=s.replace('<div class="en">','<div class="en" lang="en" dir="ltr">')
+              s=re.sub(r'target="_blank"(?!\s+rel=)','target="_blank" rel="noopener"',s)
+              if 'og:image' not in s:
+                  card='<meta name="twitter:card" content="summary">'
+                  if card in s:
+                      s=s.replace(card,'<meta name="twitter:card" content="summary_large_image">'+IMG+schema(url),1)
+                  elif '</head>' in s:
+                      extra=''
+                      if 'rel="canonical"' not in s:
+                          t=re.search(r'<title>(.*?)</title>',s,re.S)
+                          d=re.search(r'<meta name="description" content="(.*?)"',s,re.S)
+                          title=t.group(1).strip() if t else 'Holy Quran Live Stream'
+                          desc=d.group(1).strip() if d else 'Holy Quran live stream from Makkah and Madinah, 24/7.'
+                          extra='<link rel="canonical" href="'+url+'"><meta name="robots" content="index, follow, max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="Holy Quran Live Stream"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+title+'"><meta name="twitter:description" content="'+desc+'">'
+                      if f=='index.html':
+                          graph={'@context':'https://schema.org','@graph':[{'@type':'WebSite','name':'Holy Quran Live Stream','alternateName':'القرآن الكريم بث مباشر','url':BASE+'/','inLanguage':'ar','publisher':{'@id':BASE+'/#org'}},{'@type':'Organization','@id':BASE+'/#org','name':'HolyQuraan','url':BASE+'/','logo':BASE+'/favicon.svg'}]}
+                          extra+='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.tailwindcss.com"><link rel="preconnect" href="https://unpkg.com"><script type="application/ld+json">'+json.dumps(graph,ensure_ascii=False)+'</script>'
+                      s=s.replace('</head>',extra+IMG+schema(url)+'</head>',1)
+              if f in OLD:
+                  s=re.sub(r'<title>([^<]*?)</title>',lambda m:m.group(0) if 'Holy' in m.group(1) else '<title>'+m.group(1).strip()+' | Holy Quran Live Stream - القرآن الكريم بث مباشر</title>',s,count=1)
+                  if 'channels.html' not in s and '</body>' in s:
+                      s=s.replace('</body>',FOOT+'</body>',1)
+              if s!=o:
+                  open(f,'w',encoding='utf-8').write(s); print('patched',f)
+          s=open('sitemap.xml',encoding='utf-8').read()
+          if '<lastmod>' not in s:
+              s=re.sub(r'(</loc>)',r'\1<lastmod>2026-12-16</lastmod>',s)
+              open('sitemap.xml','w',encoding='utf-8').write(s); print('patched sitemap.xml')
+          try:
+              s=open('README.md',encoding='utf-8').read()
+              n=re.sub(r'https://mibrahiim\.github\.io/HolyQuraan/?',BASE+'/',s,flags=re.I)
+              if n!=s: open('README.md','w',encoding='utf-8').write(n); print('patched README.md')
+          except FileNotFoundError: pass
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "SEO: og:image, favicon, schema, canonical/OG for legacy pages, sitemap lastmod"
+          git push
