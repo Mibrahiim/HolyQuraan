@@ -12,12 +12,12 @@
   };
   var t = labels[lang] || labels.en;
   var links = [
-    ['/', '🏠 ' + t.home], ['/makkah-live/', '🕋 ' + t.makkah], ['/madinah-live/', '🕌 ' + t.madinah],
-    ['/surahs/', '📜 ' + t.surahs], ['/ayat-al-kursi/', '✨ Ayat al-Kursi'], ['/adhkar/', '🤲 ' + t.adhkar],
-    ['/morning-adhkar/', '🌅 ' + t.adhkar + ' · AM'], ['/evening-adhkar/', '🌇 ' + t.adhkar + ' · PM'],
-    ['/ramadan-2027/', '🌙 ' + t.ramadan], ['/laylat-al-qadr/', '⭐ Laylat al-Qadr'],
-    ['/quranic-stories-comparative/', '📚 ' + t.comparative], ['/channels/', '📻 ' + t.channels],
-    ['/readers/', '🎙️ Readers'], ['/guide/', '📖 Guide'], ['/faq/', '❓ ' + t.faq], ['/about/', 'ℹ️ About']
+    ['/', '🏠 ' + t.home], ['/makkah-live.html', '🕋 ' + t.makkah], ['/madinah-live.html', '🕌 ' + t.madinah],
+    ['/surahs.html', '📜 ' + t.surahs], ['/ayat-al-kursi.html', '✨ Ayat al-Kursi'], ['/adhkar.html', '🤲 ' + t.adhkar],
+    ['/morning-adhkar.html', '🌅 ' + t.adhkar + ' · AM'], ['/evening-adhkar.html', '🌇 ' + t.adhkar + ' · PM'],
+    ['/ramadan-2027.html', '🌙 ' + t.ramadan], ['/laylat-al-qadr.html', '⭐ Laylat al-Qadr'],
+    ['/quranic-stories-comparative.html', '📚 ' + t.comparative], ['/channels.html', '📻 ' + t.channels],
+    ['/readers.html', '🎙️ Readers'], ['/guide.html', '📖 Guide'], ['/faq.html', '❓ ' + t.faq], ['/about.html', 'ℹ️ About']
   ];
   var style = document.createElement('style');
   style.textContent = '#hq-global-nav{position:sticky;top:0;z-index:9999;background:rgba(7,26,20,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(216,180,90,.45);font-family:system-ui,sans-serif}' +
@@ -42,10 +42,10 @@
   var main = links.slice(0, 8).concat(links.slice(10, 12));
   nav.innerHTML = '<div class="hq-bar"><a class="hq-brand" href="/">☪ HolyQuraan.live</a>' +
     '<div class="hq-links">' + main.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('') + '</div>' +
-    '<div class="hq-lang" aria-label="Languages"><a href="/" hreflang="ar">AR</a><a href="/makkah-live.html" hreflang="en">EN</a><a href="/fr/la-mecque-en-direct/" hreflang="fr">FR</a><a href="/de/mekka-live/" hreflang="de">DE</a><a href="/es/la-meca-en-vivo/" hreflang="es">ES</a></div>' +
+    '<div class="hq-lang" aria-label="Languages"><a href="/" hreflang="ar">AR</a><a href="/makkah-live.html" hreflang="en">EN</a><a href="/fr/la-mecque-en-direct.html" hreflang="fr">FR</a><a href="/de/mekka-live.html" hreflang="de">DE</a><a href="/es/la-meca-en-vivo.html" hreflang="es">ES</a></div>' +
     '<button class="hq-btn" type="button" aria-expanded="false" aria-controls="hq-mobile" aria-label="' + t.menu + '">☰</button></div>' +
     '<div class="hq-mobile" id="hq-mobile">' + links.map(function (l) { return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('') +
-    '<a href="/fr/la-mecque-en-direct/" lang="fr">🇫🇷 Français</a><a href="/de/mekka-live/" lang="de">🇩🇪 Deutsch</a><a href="/es/la-meca-en-vivo/" lang="es">🇪🇸 Español</a><a href="/" lang="ar">🇸🇦 العربية</a></div>';
+    '<a href="/fr/la-mecque-en-direct.html" lang="fr">🇫🇷 Français</a><a href="/de/mekka-live.html" lang="de">🇩🇪 Deutsch</a><a href="/es/la-meca-en-vivo.html" lang="es">🇪🇸 Español</a><a href="/" lang="ar">🇸🇦 العربية</a></div>';
   document.body.insertBefore(nav, document.body.firstChild);
   var btn = nav.querySelector('.hq-btn'), panel = nav.querySelector('.hq-mobile');
   btn.addEventListener('click', function () {
