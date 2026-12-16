@@ -58,3 +58,5 @@
     if (e.key === 'Escape' && panel.classList.contains('open')) { panel.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   });
 })();
+
+/* expansion-nav */(function(){var links=[['/duas.html','Duas'],['/tasbih.html','Tasbih'],['/qibla.html','Qibla'],['/names-of-allah.html','99 Names'],['/prophet-stories.html','Prophets'],['/khatmah.html','Khatmah'],['/hijri-calendar.html','Hijri'],['/questions.html','Questions']];function add(){var n=document.querySelector('nav');if(!n||n.dataset.expansion)return;n.dataset.expansion=1;links.forEach(function(l){if(!n.querySelector('a[href="'+l[0]+'"]')){var a=document.createElement('a');a.href=l[0];a.textContent=l[1];n.appendChild(a);}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();
