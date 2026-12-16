@@ -1,6 +1,6 @@
 # Localization UX report
 
-- Leakage/switcher links rewritten: 1
+- Leakage/switcher links rewritten: 0
 - Remaining cross-language links with same-language equivalent: 0
 - Full Al-Kahf verse anchors: en=110, fr=110, de=110, es=110, ar=110
 - Search pages: search.html, fr/search.html, de/search.html, es/search.html, ar/search.html
