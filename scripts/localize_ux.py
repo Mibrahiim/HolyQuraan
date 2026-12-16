@@ -158,9 +158,9 @@ for lg in LANGS:
  section=('<!--kahf-full:start--><section id="full-text"><h2>'+t['kahf_full']+'</h2><p>'+t['kahf_intro']+'</p>'+credit
   +f'<label>{t["jump"]} <select onchange="if(this.value)location.hash=this.value"><option value=""></option>{opts}</select></label>'
   +''.join(verses)+'</section><!--kahf-full:end-->')
- p=ROOT/SLUGS[lg]['kahf']; s=p.read_text(encoding='utf-8')
+ p=ROOT/SLUGS[lg]['kahf']; s=p.read_text(encoding='utf-8'); s=__import__('subprocess').check_output(['git','show','ec6ccbb:fr/sourate-al-kahf.html'],text=True) if lg=='fr' and 'Premiers versets' not in s else s
  s=re.sub(r'<!--kahf-full:start-->.*?<!--kahf-full:end-->','',s,flags=re.S)
- s=re.sub(r'<p[^>]*>.*?(?:English page|page anglaise|englischen Seite|página en inglés|version anglaise|englische Version|versión en inglés|traduction anglaise|English translation|englische Übersetzung|traducción al inglés).*?</p>','',s,flags=re.I|re.S)
+ s=re.sub(r'<p[^>]*>(?:(?!</p>).)*?(?:English page|page anglaise|englischen Seite|página en inglés|version anglaise|englische Version|versión en inglés|traduction anglaise|English translation|englische Übersetzung|englischer Übersetzung|traducción al inglés|traducción inglesa)(?:(?!</p>).)*?</p>','',s,flags=re.I|re.S)
  for marker in ('</main>','<footer','</body>'):
   if marker in s: s=s.replace(marker,section+marker,1); break
  else: s+=section
