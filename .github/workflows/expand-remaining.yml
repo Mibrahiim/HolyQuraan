@@ -1,0 +1,53 @@
+name: Expand remaining plan
+on:
+  push:
+    paths:
+      - "tools/generate_remaining.py"
+      - "tools/remaining_*.py"
+      - ".github/workflows/expand-remaining.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile generators
+        run: python -m py_compile tools/generate_remaining.py tools/remaining_data.py tools/remaining_lib.py tools/remaining_tools.py tools/remaining_loc.py
+      - name: Generate remaining pages
+        run: python tools/generate_remaining.py
+      - name: Validate output
+        run: |
+          python - <<'PY'
+          import json, os, xml.etree.ElementTree as ET
+          required=["short-surahs.html","surah-ad-duha.html","surah-ash-sharh.html","surah-al-qadr.html","surah-al-asr.html","surah-al-kawthar.html","surah-al-kafirun.html","surah-an-nasr.html","surah-al-masad.html","40-rabbana-duas.html","daily-verse-dua-name.html","zakat-calculator.html","prayer-times-makkah-madinah.html","search.html","search-index.json","learn-quranic-arabic.html","memorize-quran.html","fr/courtes-sourates.html","fr/calculateur-zakat.html","de/kurze-suren.html","de/zakat-rechner.html","es/suras-cortas.html","es/calculadora-zakat.html","sitemap.xml"]
+          missing=[p for p in required if not os.path.exists(p)]
+          assert not missing, missing
+          idx=json.load(open("search-index.json",encoding="utf-8"))
+          assert len(idx)>150, len(idx)
+          root=ET.parse("sitemap.xml").getroot()
+          ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls=root.findall("s:url",ns)
+          assert len(urls)>150, len(urls)
+          rabbana=open("40-rabbana-duas.html",encoding="utf-8").read()
+          assert rabbana.count('class="card dua"')==40, rabbana.count('class="card dua"')
+          bad=[]
+          for base,dirs,files in os.walk("."):
+              if ".git" in base: continue
+              for f in files:
+                  if f.endswith(".html"):
+                      c=open(os.path.join(base,f),encoding="utf-8",errors="ignore").read()
+                      if "no-referrer" in c: bad.append(os.path.join(base,f))
+          assert not bad, bad
+          print("validated",len(idx),"indexed",len(urls),"sitemap urls")
+          PY
+      - name: Commit generated site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Generate remaining plan: short surahs, Rabbana, daily, zakat, prayer, search, Arabic, FR/DE/ES" && git push; fi
