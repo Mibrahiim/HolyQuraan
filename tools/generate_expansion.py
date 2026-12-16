@@ -214,7 +214,7 @@ def gen_surahs(urls):
             body, faq=faq)))
         cards.append((num, name, "surah-%s.html" % slug))
     cards.sort()
-    grid = "".join('<div class="card"><h3>%d. <a href="/%s">Surah %s</a></h3></div>' % c for c in cards)
+    grid = "".join('<div class="card"><h3>%d. <a href="/%s">Surah %s</a></h3></div>' % (c[0], c[2], c[1]) for c in cards)
     body = ("<h1>Surahs of the Qur'an - 30 chapter guides</h1>"
       "<p>Read, listen and reflect: Arabic text, English translation, themes, key verses and context for thirty surahs, from Al-Fatiha to An-Nas.</p>"
       '<div class="grid">' + grid + "</div>"
@@ -322,12 +322,12 @@ document.getElementById('go').onclick=plan;plan();
 </script>"""
 
 HIJRI_JS = """<script>
-var fmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});
-document.getElementById('today').textContent=fmt.format(new Date());
-document.getElementById('conv').onclick=function(){var v=document.getElementById('d').value;if(v)document.getElementById('cout').textContent=fmt.format(new Date(v+'T12:00:00'));};
+var fmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});var MONTHS=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhul-Qadah','Dhul-Hijjah'];function fmtDate(d){var p={};fmt.formatToParts(d).forEach(function(x){p[x.type]=x.value;});return p.day+' '+MONTHS[+p.month-1]+' '+p.year+' AH';}
+document.getElementById('today').textContent=fmtDate(new Date());
+document.getElementById('conv').onclick=function(){var v=document.getElementById('d').value;if(v)document.getElementById('cout').textContent=fmtDate(new Date(v+'T12:00:00'));};
 var now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);
 var rows='<table><tr><th>Gregorian</th><th>Hijri (Umm al-Qura)</th></tr>';
-for(var d=1;d<=last.getDate();d++){var dt=new Date(y,m,d);rows+='<tr'+(d===now.getDate()?' style="color:#d4af37;font-weight:bold"':'')+'><td>'+dt.toLocaleDateString()+'</td><td>'+fmt.format(dt)+'</td></tr>';}
+for(var d=1;d<=last.getDate();d++){var dt=new Date(y,m,d);rows+='<tr'+(d===now.getDate()?' style="color:#d4af37;font-weight:bold"':'')+'><td>'+dt.toLocaleDateString()+'</td><td>'+fmtDate(dt)+'</td></tr>';}
 document.getElementById('month').innerHTML=rows+'</table>';
 </script>"""
 
