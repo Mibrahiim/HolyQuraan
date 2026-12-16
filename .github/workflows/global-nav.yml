@@ -1,0 +1,58 @@
+name: Global navigation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'assets/global-nav.js'
+      - '.github/workflows/global-nav.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: global-nav
+  cancel-in-progress: false
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inject global navigation into every page except the homepage
+        run: |
+          python3 - <<'PY'
+          import os
+          tag = '<script src="/assets/global-nav.js" defer></script>'
+          changed = []
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = [d for d in dirs if d != '.git']
+              for name in files:
+                  if not name.endswith('.html'):
+                      continue
+                  path = os.path.join(root, name)
+                  if os.path.normpath(path) == 'index.html':
+                      continue
+                  with open(path, encoding='utf-8') as f:
+                      html = f.read()
+                  if 'global-nav.js' in html or '</body>' not in html:
+                      continue
+                  html = html.rsplit('</body>', 1)[0] + tag + '\n</body>' + html.rsplit('</body>', 1)[1]
+                  with open(path, 'w', encoding='utf-8') as f:
+                      f.write(html)
+                  changed.append(path)
+          print('Updated:', changed)
+          PY
+      - name: Commit injected navigation
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'Global navigation already present on all pages.'
+            exit 0
+          fi
+          git commit -m 'Add global navigation to all pages'
+          git push
