@@ -148,17 +148,17 @@ var streams={cairo:{url:'https://stream.radiojar.com/8s5u5tpdtwzuv',name:'Cairo 
 var radio=document.getElementById('radio'),video=document.getElementById('videoStage'),stage=document.getElementById('audioStage'),now=document.getElementById('nowPlaying'),audioName=document.getElementById('audioName'),yt=document.getElementById('yt'),soundBtn=document.getElementById('soundBtn');
 var makkahMuted='https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1';
 var makkahSound='https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&playsinline=1&autoplay=1&mute=0&enablejsapi=1';
-function stopMakkah(){try{yt.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*');}catch(e){} yt.src='about:blank';}
+function stopMakkah(){ytCmd('pauseVideo');ytCmd('mute');}
 function ytCmd(f){try{yt.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*');}catch(e){}}
 function unmuteSoon(){[900,1600,2600].forEach(function(ms){setTimeout(function(){ytCmd('unMute');ytCmd('playVideo');},ms);});}
 function stopRadio(){radio.pause();radio.removeAttribute('src');radio.load();}
-soundBtn.addEventListener('click',function(){stopRadio();stage.classList.remove('on');video.style.display='';yt.src=makkahMuted;unmuteSoon();soundBtn.style.display='none';now.textContent='▶ Now playing: Makkah Live';});
-radio.addEventListener('play',function(){if(yt.src!=='about:blank')stopMakkah();});
+soundBtn.addEventListener('click',function(){stopRadio();stage.classList.remove('on');video.style.display='';ytCmd('unMute');ytCmd('playVideo');unmuteSoon();soundBtn.style.display='none';now.textContent='▶ Now playing: Makkah Live';});
+radio.addEventListener('play',function(){stopMakkah();});
 document.querySelectorAll('.ch').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.ch').forEach(function(x){x.setAttribute('aria-pressed','false');});
 b.setAttribute('aria-pressed','true');
 var ch=b.getAttribute('data-ch');
-if(ch==='makkah'){stopRadio();stage.classList.remove('on');video.style.display='';yt.src=makkahMuted;unmuteSoon();soundBtn.style.display='none';now.textContent='▶ Now playing: Makkah Live';}
+if(ch==='makkah'){stopRadio();stage.classList.remove('on');video.style.display='';ytCmd('unMute');ytCmd('playVideo');unmuteSoon();soundBtn.style.display='none';now.textContent='▶ Now playing: Makkah Live';}
 else{stopMakkah();video.style.display='none';stage.classList.add('on');soundBtn.style.display='none';audioName.textContent=streams[ch].name;now.textContent='▶ Now playing: '+streams[ch].name;var tries=0;function tryRadio(){radio.src=streams[ch].url+(tries?'?r='+Date.now():'');radio.load();var p=radio.play();if(p)p.catch(function(){if(tries++<2)setTimeout(tryRadio,1200);else now.textContent='Tap play to listen: '+streams[ch].name;});}tryRadio();}
 });});
 document.getElementById('shareBtn').addEventListener('click',function(){var data={title:document.title,text:'Holy Quran Live Stream <span lang="ar" class="arabic">القرآن الكريم بث مباشر</span> — Holy Quran Live Stream 24/7',url:'https://holyquraan.live/'};if(navigator.share){navigator.share(data).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){now.textContent='✓ تم نسخ رابط Site <span lang="ar" class="arabic">الموقع</span>';});}});
