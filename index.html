@@ -13,7 +13,7 @@
 
 
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Holy Quran Live Stream — Makkah & Madinah 24/7 | HolyQuraan">
 <meta property="og:description" content="Holy Quran live stream 24/7 from Makkah and Madinah — watch, listen, read surahs and use free prayer tools, no sign-up.">
 <meta property="og:url" content="https://holyquraan.live/">
@@ -55,15 +55,15 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 @media(max-width:540px){.cards{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.hero{padding-top:1.6rem}.player{padding:.65rem;border-radius:20px}.sec-head{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none}.card{transition:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HolyQuraan","url":"https://holyquraan.live/","potentialAction":{"@type":"SearchAction","target":"https://holyquraan.live/search.html?q={query}","query-input":"required name=query"}}</script><style>[lang="ar"],.arabic{font-size:.82em;opacity:.88}</style><link rel="stylesheet" href="/assets/hyperui.css?v=20261217c"><link rel="alternate" hreflang="en" href="https://holyquraan.live/"><link rel="alternate" hreflang="fr" href="https://holyquraan.live/fr/"><link rel="alternate" hreflang="de" href="https://holyquraan.live/de/"><link rel="alternate" hreflang="es" href="https://holyquraan.live/es/"><link rel="alternate" hreflang="ar" href="https://holyquraan.live/ar/"><link rel="alternate" hreflang="x-default" href="https://holyquraan.live/"><script>try{var q=new URLSearchParams(location.search).get('lang');if(q&&['en','fr','de','es','ar'].indexOf(q)>-1){localStorage.setItem('hq-lang',q)}else{var s=localStorage.getItem('hq-lang');if(s&&['fr','de','es','ar'].indexOf(s)>-1)location.replace('/'+s+'/')}}catch(e){}</script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HolyQuraan","url":"https://holyquraan.live/","potentialAction":{"@type":"SearchAction","target":"https://holyquraan.live/search.html?q={query}","query-input":"required name=query"}}</script><style>[lang="ar"],.arabic{font-size:.82em;opacity:.88}</style><link rel="stylesheet" href="/assets/hyperui.css?v=20261217c"><link rel="alternate" hreflang="en" href="https://holyquraan.live/"><link rel="alternate" hreflang="x-default" href="https://holyquraan.live/"></head>
 <link rel="stylesheet" href="/assets/hyperui.css?v=20261217c"></head><body class="hq-home"><a class="skip" href="#live">Skip to live stream <span lang="ar" class="arabic">البث المباشر</span></a>
 <main class="wrap">
 <div class="hero" id="live">
 <span class="live-badge hq-badge"><span class="dot" aria-hidden="true"></span>Live 24/7 · Makkah &amp; Madinah <span lang="ar" class="arabic">بث مباشر</span></span>
 <h1>Holy Quran Live Stream<span class="ar-sub" lang="ar" dir="rtl">القرآن الكريم بث مباشر</span></h1>
 <p class="lead-en">Watch and listen to continuous Holy Quran recitation from Makkah and Madinah — free, day and night, wherever you are.</p>
-<p class="lead-ar" lang="ar" dir="rtl">استمع وشاهد تلاوة القرآن الكريم على مدار الساعة من مكة المكرمة والمدينة المنورة وإذاعات القرآن، مع سور وأذكار وصفحات رمضان بلغات متعددة — مجانًا وبدون تسجيل.</p>
-<div class="hq-stats" aria-label="Highlights"><div><strong>24/7</strong><span>Live recitation</span></div><div><strong>114</strong><span>Surahs to read</span></div><div><strong>5</strong><span>Languages</span></div><div><strong>Free</strong><span>For everyone</span></div></div>
+<p class="lead-ar" lang="ar" dir="rtl">استمع وشاهد تلاوة القرآن الكريم على مدار الساعة من مكة المكرمة والمدينة المنورة وإذاعات القرآن، مع سور وأذكار وصفحات رمضان — مجانًا وبدون تسجيل.</p>
+<div class="hq-stats" aria-label="Highlights"><div><strong>24/7</strong><span>Live recitation</span></div><div><strong>114</strong><span>Surahs to read</span></div><div><strong>4</strong><span>Live channels</span></div><div><strong>Free</strong><span>For everyone</span></div></div>
 <div class="player">
 <div class="frame" id="videoStage"><div id="yt"></div></div>
 <div class="audio-stage" id="audioStage"><div><div class="big" aria-hidden="true">📻</div><p class="ar" id="audioName" style="font-size:1.5rem;color:var(--text)"></p><p>إذاعة صوتية مباشرة · Live audio radio</p><audio id="radio" controls preload="auto" referrerpolicy="no-referrer" aria-label="مشغل الإذاعة الصوتية"></audio></div></div>
@@ -93,10 +93,9 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 </div></section>
 <section aria-labelledby="surahs-h"><div class="sec-head"><div><h2 id="surahs-h">Popular Surahs <span lang="ar" class="arabic">سور مختارة</span></h2></div><a href="/surahs.html">All surahs →</a></div>
 <div class="pills"><a href="/surah-al-fatiha.html">Al-Fatiha</a><a href="/surah-al-baqarah.html">Al-Baqarah</a><a href="/surah-al-kahf.html">Al-Kahf</a><a href="/surah-ya-sin.html">Ya-Sin</a><a href="/surah-ar-rahman.html">Ar-Rahman</a><a href="/surah-al-waqiah.html">Al-Waqi'ah</a><a href="/surah-al-mulk.html">Al-Mulk</a><a href="/surah-al-ikhlas.html">Al-Ikhlas</a><a href="/ayat-al-kursi.html">Ayat al-Kursi</a></div></section>
-<section aria-labelledby="lang-h"><div class="sec-head"><div><h2 id="lang-h">In Your Language</h2><p>Live Quran, surahs, adhkar and tools in five languages.</p></div></div>
-<div class="pills"><a href="/">English</a><a href="/fr.html" lang="fr">Français</a><a href="/de.html" lang="de">Deutsch</a><a href="/es.html" lang="es">Español</a><a href="/ar.html" lang="ar">العربية</a></div></section>
+
 <div class="verse"><p class="ar">﴿شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَىٰ وَالْفُرْقَانِ﴾</p><p dir="ltr" lang="en">“The month of Ramadan [is that] in which was revealed the Qur’an, a guidance for the people and clear proofs of guidance and criterion.” — Surah Al-Baqarah 2:185</p></div>
-<section aria-labelledby="about-h"><div class="panel"><h3 id="about-h">About HolyQuraan.live</h3><p>A free 24/7 Holy Quran live stream from Makkah and Madinah, plus Abdul Basit, Abdul Rahman Al-Sudais and Maher Al-Muaiqly radio, surahs, daily adhkar, Ramadan pages and guides — in English, French, German, Spanish and Arabic.</p><p lang="ar" dir="rtl" style="font-size:.9em">منصة مجانية لبث القرآن الكريم مباشرة من مكة والمدينة، مع سور وأذكار وأدوات بخمس لغات.</p><p><a class="btn ghost" href="/guide.html">Guide</a> <a class="btn ghost" href="/faq.html">FAQ</a> <a class="btn ghost" href="/about.html">About</a> <a class="btn ghost" href="/sources.html">Sources</a></p></div></section>
+<section aria-labelledby="about-h"><div class="panel"><h3 id="about-h">About HolyQuraan.live</h3><p>A free 24/7 Holy Quran live stream from Makkah and Madinah, plus Abdul Basit, Abdul Rahman Al-Sudais and Maher Al-Muaiqly radio, surahs, daily adhkar, Ramadan pages and guides — in English, with the Arabic text of the Quran.</p><p lang="ar" dir="rtl" style="font-size:.9em">منصة مجانية لبث القرآن الكريم مباشرة من مكة والمدينة، مع سور وأذكار وأدوات.</p><p><a class="btn ghost" href="/guide.html">Guide</a> <a class="btn ghost" href="/faq.html">FAQ</a> <a class="btn ghost" href="/about.html">About</a> <a class="btn ghost" href="/sources.html">Sources</a></p></div></section>
 <script>try{var hp=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date());var hv={};hp.forEach(function(x){hv[x.type]=parseInt(x.value,10)});var hm=["Muharram", "Safar", "Rabiʻ al-Awwal", "Rabiʻ al-Thani", "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Shaʻban", "Ramadan", "Shawwal", "Dhu al-Qaʻdah", "Dhu al-Hijjah"];if(hv.year>1300&&hv.year<1600&&hv.month>=1&&hv.month<=12){var d=hv.day+' '+hm[hv.month-1]+' '+hv.year+' AH';document.getElementById('hq-today').textContent=d+' — '+document.getElementById('hq-today').textContent}}catch(e){}</script>
 </main>
 <script src="https://www.youtube.com/iframe_api"></script>
@@ -125,9 +124,9 @@ var ch=b.getAttribute('data-ch');
 if(ch==='makkah'){stopRadio();stage.classList.remove('on');video.style.display='';ytCmd('mute');ytCmd('playVideo');soundBtn.style.display='';now.textContent='▶ Now playing: Makkah Live';}
 else{stopMakkah();video.style.display='none';stage.classList.add('on');soundBtn.style.display='none';audioName.textContent=streams[ch].name;now.textContent='▶ Now playing: '+streams[ch].name;var tries=0;function tryRadio(){radio.src=streams[ch].url+(tries?'?r='+Date.now():'');radio.load();var p=radio.play();if(p)p.catch(function(){if(tries++<2)setTimeout(tryRadio,1200);else now.innerHTML='Tap play to listen: '+streams[ch].name+' · <a href="'+streams[ch].url+'" target="_blank" rel="noopener">Open stream</a>';});}tryRadio();}
 });});
-document.getElementById('shareBtn').addEventListener('click',function(){var data={title:document.title,text:'Holy Quran Live Stream <span lang="ar" class="arabic">القرآن الكريم بث مباشر</span> — Holy Quran Live Stream 24/7',url:'https://holyquraan.live/'};if(navigator.share){navigator.share(data).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){now.textContent='✓ تم نسخ رابط Site <span lang="ar" class="arabic">الموقع</span>';});}});
+document.getElementById('shareBtn').addEventListener('click',function(){var data={title:document.title,text:'Holy Quran Live Stream <span lang="ar" class="arabic">القرآن الكريم بث مباشر</span> — Holy Quran Live Stream 24/7',url:'https://holyquraan.live/'};if(navigator.share){navigator.share(data).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){now.textContent='✓ Site link copied';});}});
 var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
 })();
 </script>
-<script src="assets/global-nav.js?v=6" defer></script></body>
+<script src="assets/global-nav.js?v=7" defer></script></body>
 </html>
