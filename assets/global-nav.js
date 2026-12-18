@@ -40,7 +40,7 @@ document.querySelectorAll('#remaining-nav,.hq-announcement,body>header,body>nav,
 var al=el.getAttribute('aria-label')||'';if(el.tagName==='FOOTER'||(el.tagName==='HEADER'&&/HolyQuraan/.test(el.textContent||''))||/99 Names|Makkah Live|Madinah Live|English/.test(el.textContent||'')||['Main','Primary','Explore'].indexOf(al)>-1)el.remove()});
 var footer=document.createElement('footer');footer.className='hq-footer';
 var fnav=nav.map(function(i){return '<a href="'+i[1]+'">'+i[0]+'</a>'}).join('');
-footer.innerHTML='<strong>HolyQuraan</strong><p>Holy Quran live streams, surahs, duas, prayer tools and guides in English, with the Arabic text of the Quran.</p><nav aria-label="Explore">'+fnav+'</nav><nav><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/contact.html">Contact</a> <a href="/sources.html">Sources</a> <a href="/faq.html">FAQ</a></nav><p>© HolyQuraan</p>';
+footer.innerHTML='<strong>HolyQuraan</strong><p>Holy Quran live streams, surahs, duas, prayer tools and guides in English, with the Arabic text of the Quran.</p><nav aria-label="Explore">'+fnav+'</nav><nav><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/contact.html">Contact</a> <a href="/sources.html">Sources</a> <a href="/faq.html">FAQ</a></nav><p>Follow HolyQuraan: <a href="https://www.instagram.com/holyquraan.live/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/holyquraan.live/" target="_blank" rel="noopener">Facebook</a></p><p>© HolyQuraan</p>';
 document.body.appendChild(footer);
 })();
 
