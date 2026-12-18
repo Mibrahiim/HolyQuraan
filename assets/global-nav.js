@@ -37,7 +37,7 @@ toggle.onclick=function(){toggle.setAttribute('aria-expanded',nav.classList.togg
 document.body.insertBefore(header,document.body.firstChild);
 var skip=document.createElement('a');skip.className='hq-skip';skip.href='#main';skip.textContent=t.home;document.body.insertBefore(skip,header);
 var mainEl=document.querySelector('main');if(mainEl&&!mainEl.id)mainEl.id='main';
-var isHome=['/','/index.html','/fr.html','/de.html','/es.html','/ar.html','/fr/index.html','/de/index.html','/es/index.html','/ar/index.html','/fr.html','/de.html','/es.html','/ar.html'].indexOf(location.pathname)>-1;
+var isHome=/^\/(fr\/|de\/|es\/|ar\/)?(index\.html)?$/.test(location.pathname)||/^\/(fr|de|es|ar)\.html$/.test(location.pathname)||/404\.html$/.test(location.pathname);
 if(!isHome){var crumbs=document.createElement('nav');crumbs.className='hq-crumbs';crumbs.setAttribute('aria-label','Breadcrumb');
 var sec=D.nav[lang][4];var p=location.pathname;
 if(/live|direct|mekka|meca|mecque|medina|medine|channels|readers/.test(p))sec=D.nav[lang][0];
