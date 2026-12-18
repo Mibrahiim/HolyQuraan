@@ -11,7 +11,7 @@
   {
    "title": "About HolyQuraan",
    "url": "/about.html",
-   "description": "About HolyQuraan: live Quran streams, surahs, adhkar and prayer tools in English.",
+   "description": "Who runs HolyQuraan, its purpose for Western Muslims and editorial standards.",
    "category": "General",
    "lang": "en",
    "keywords": ""
@@ -43,7 +43,7 @@
   {
    "title": "Contact",
    "url": "/contact.html",
-   "description": "Contact HolyQuraan about stream sources or broken links.",
+   "description": "Email HolyQuraan for corrections, broken links and rights requests.",
    "category": "General",
    "lang": "en",
    "keywords": ""
@@ -259,7 +259,7 @@
   {
    "title": "Privacy Policy",
    "url": "/privacy.html",
-   "description": "HolyQuraan privacy policy: no accounts, no direct personal data collection.",
+   "description": "Cookies, Google advertising disclosure, EEA/UK consent and contact.",
    "category": "General",
    "lang": "en",
    "keywords": ""
@@ -505,9 +505,9 @@
    "keywords": ""
   },
   {
-   "title": "Stream Sources & Verification",
+   "title": "Sources, Permissions & Credits",
    "url": "/sources.html",
-   "description": "Where each stream comes from and what we verified.",
+   "description": "Stream sources, MP3Quran permission, YouTube embed basis, translation credits and takedown contact.",
    "category": "General",
    "lang": "en",
    "keywords": ""

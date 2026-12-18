@@ -151,3 +151,12 @@ else{
  }
 }
 })();
+/* Per-surah translation credit (AdSense transparency): rendered on every surah page. */
+(function(){try{
+ if(!/\/surah-[a-z0-9-]+\.html$/.test(location.pathname))return;
+ var main=document.querySelector('main')||document.body;
+ var p=document.createElement('p');
+ p.style.cssText='font-size:.85em;opacity:.8;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.6';
+ p.innerHTML='English meanings: <strong>Sahih International</strong> translation, credited with its terms on our <a href="/sources.html">Sources &amp; permissions page</a>. A translation conveys interpretation of the meanings; it is not the Quran itself.';
+ main.appendChild(p);
+}catch(e){}})();
