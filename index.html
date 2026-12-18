@@ -88,8 +88,8 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 <div class="audio-stage" id="audioStage"><div><div class="big" aria-hidden="true">📻</div><p class="ar" id="audioName" style="font-size:1.5rem;color:var(--text)"></p><p>إذاعة صوتية مباشرة · Live audio radio</p><audio id="radio" controls preload="auto" referrerpolicy="no-referrer" aria-label="مشغل الإذاعة الصوتية"></audio></div></div>
 <div class="channels" role="group" aria-label="Choose a live channel">
 <button class="ch" data-ch="makkah" aria-pressed="true"><span aria-hidden="true">🕋</span> Makkah Live <span lang="ar" class="arabic">مكة المكرمة</span><small>Video · 24/7</small></button>
-<button class="ch" data-ch="cairo" aria-pressed="false"><span aria-hidden="true">📻</span> Cairo Radio <span lang="ar" class="arabic">إذاعة القاهرة</span><small>Audio · 24/7</small></button>
-<button class="ch" data-ch="saudi" aria-pressed="false"><span aria-hidden="true">🇸🇦</span> Saudi Radio <span lang="ar" class="arabic">إذاعة السعودية</span><small>Audio · 24/7</small></button>
+<button class="ch" data-ch="cairo" aria-pressed="false"><span aria-hidden="true">📻</span> Abdul Basit <span lang="ar" class="arabic">عبد الباسط عبد الصمد</span><small>Audio · 24/7</small></button>
+<button class="ch" data-ch="saudi" aria-pressed="false"><span aria-hidden="true">🇸🇦</span> Abdul Rahman Al-Sudais <span lang="ar" class="arabic">عبد الرحمن السديس</span><small>Audio · 24/7</small></button>
 <button class="ch" data-ch="maher" aria-pressed="false"><span aria-hidden="true">🎙️</span> Maher Al-Muaiqly <span lang="ar" class="arabic">ماهر المعيقلي</span><small>Audio · 24/7</small></button>
 </div>
 <div class="status"><span id="nowPlaying" aria-live="polite">▶ Now playing: Makkah Live</span><span><a href="https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live" target="_blank" rel="noopener">المشاهدة على يوتيوب ↗</a> <button class="share" id="soundBtn" type="button">🔊 Tap player for sound</button> <button class="share" id="shareBtn" type="button">↗ مشاركة</button></span></div>
@@ -145,7 +145,7 @@ var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileM
 btn.addEventListener('click',function(){var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');btn.textContent=open?'✕':'☰';});
 menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰';}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();}});
-var streams={cairo:{url:'https://stream.radiojar.com/8s5u5tpdtwzuv',name:'Cairo Radio'},saudi:{url:'https://stream.radiojar.com/4wqre23fytzuv',name:'إذاعة القرآن الكريم السعودية'},maher:{url:'https://qurango.net/radio/maher',name:'الشيخ ماهر المعيقلي'}};
+var streams={cairo:{url:'https://backup.qurango.net/radio/abdulbasit_abdulsamad',name:'Abdul Basit Abdulsamad'},saudi:{url:'https://backup.qurango.net/radio/abdulrahman_alsudaes',name:'Abdul Rahman Al-Sudais'},maher:{url:'https://qurango.net/radio/maher',name:'الشيخ ماهر المعيقلي'}};
 var radio=document.getElementById('radio'),video=document.getElementById('videoStage'),stage=document.getElementById('audioStage'),now=document.getElementById('nowPlaying'),audioName=document.getElementById('audioName'),yt=document.getElementById('yt'),soundBtn=document.getElementById('soundBtn');
 var makkahMuted='https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1';
 var makkahSound='https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&playsinline=1&autoplay=1&mute=0&enablejsapi=1';
