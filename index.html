@@ -84,7 +84,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 <p class="lead-ar" lang="ar" dir="rtl">استمع وشاهد تلاوة القرآن الكريم على مدار الساعة من مكة المكرمة والمدينة المنورة وإذاعات القرآن، مع سور وأذكار وصفحات رمضان بلغات متعددة — مجانًا وبدون تسجيل.</p>
 <div class="hero-ctas"><a class="btn btn-primary" href="#live">▶ Watch Makkah Live</a><a class="btn btn-ghost" href="/surahs.html">Read the Surahs <span lang="ar" class="arabic">السور</span></a><a class="btn btn-ghost" href="/ramadan-2027.html">🌙 Ramadan 2027 <span lang="ar" class="arabic">رمضان</span></a></div><div class="hq-stats" aria-label="Highlights"><div><strong>24/7</strong><span>Live recitation</span></div><div><strong>114</strong><span>Surahs to read</span></div><div><strong>5</strong><span>Languages</span></div><div><strong>Free</strong><span>For everyone</span></div></div>
 <div class="player">
-<div class="frame" id="videoStage"><iframe id="yt" title="Makkah live stream — بث مكة المكرمة المباشر" src="https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&amp;playsinline=1" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="frame" id="videoStage"><iframe id="yt" title="Makkah live stream — بث مكة المكرمة المباشر" src="https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&amp;playsinline=1&amp;autoplay=1&amp;mute=1&amp;enablejsapi=1" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div class="audio-stage" id="audioStage"><div><div class="big" aria-hidden="true">📻</div><p class="ar" id="audioName" style="font-size:1.5rem;color:var(--text)"></p><p>إذاعة صوتية مباشرة · Live audio radio</p><audio id="radio" controls preload="none" aria-label="مشغل الإذاعة الصوتية"></audio></div></div>
 <div class="channels" role="group" aria-label="Choose a live channel">
 <button class="ch" data-ch="makkah" aria-pressed="true"><span aria-hidden="true">🕋</span> Makkah Live <span lang="ar" class="arabic">مكة المكرمة</span><small>Video · 24/7</small></button>
@@ -92,7 +92,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 <button class="ch" data-ch="saudi" aria-pressed="false"><span aria-hidden="true">🇸🇦</span> Saudi Radio <span lang="ar" class="arabic">إذاعة السعودية</span><small>Audio · 24/7</small></button>
 <button class="ch" data-ch="maher" aria-pressed="false"><span aria-hidden="true">🎙️</span> Maher Al-Muaiqly <span lang="ar" class="arabic">ماهر المعيقلي</span><small>Audio · 24/7</small></button>
 </div>
-<div class="status"><span id="nowPlaying" aria-live="polite">▶ Now playing: Makkah Live</span><span><a href="https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live" target="_blank" rel="noopener">المشاهدة على يوتيوب ↗</a> <button class="share" id="shareBtn" type="button">↗ مشاركة</button></span></div>
+<div class="status"><span id="nowPlaying" aria-live="polite">▶ Now playing: Makkah Live</span><span><a href="https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live" target="_blank" rel="noopener">المشاهدة على يوتيوب ↗</a> <button class="share" id="soundBtn" type="button">🔊 Tap for sound</button> <button class="share" id="shareBtn" type="button">↗ مشاركة</button></span></div>
 </div>
 <div class="dedication"><p class="ar">صدقة جارية عن روح المرحومة <strong>فريدة حامد صميدة</strong> ووالدها <strong>حامد محمد صميدة</strong> رحمهما الله، وعن جميع موتى المسلمين.</p><p dir="ltr" lang="en">A continuing charity (sadaqah jariyah) for the souls of <strong>Farida Hamed Samida</strong> and her father <strong>Hamed Mohamed Samida</strong>, may Allah have mercy on them and all deceased Muslims.</p></div>
 </div>
@@ -145,13 +145,19 @@ btn.addEventListener('click',function(){var open=menu.classList.toggle('open');b
 menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='☰';}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus();}});
 var streams={cairo:{url:'https://stream.radiojar.com/8s5u5tpdtwzuv',name:'Cairo Radio'},saudi:{url:'https://stream.radiojar.com/4wqre23fytzuv',name:'إذاعة القرآن الكريم السعودية'},maher:{url:'https://qurango.net/radio/maher',name:'الشيخ ماهر المعيقلي'}};
-var radio=document.getElementById('radio'),video=document.getElementById('videoStage'),stage=document.getElementById('audioStage'),now=document.getElementById('nowPlaying'),audioName=document.getElementById('audioName');
+var radio=document.getElementById('radio'),video=document.getElementById('videoStage'),stage=document.getElementById('audioStage'),now=document.getElementById('nowPlaying'),audioName=document.getElementById('audioName'),yt=document.getElementById('yt'),soundBtn=document.getElementById('soundBtn');
+var makkahMuted='https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1';
+var makkahSound='https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&playsinline=1&autoplay=1&mute=0&enablejsapi=1';
+function stopMakkah(){try{yt.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'*');}catch(e){} yt.src='about:blank';}
+function stopRadio(){radio.pause();radio.removeAttribute('src');radio.load();}
+soundBtn.addEventListener('click',function(){stopRadio();stage.classList.remove('on');video.style.display='';yt.src=makkahSound;soundBtn.style.display='none';now.textContent='▶ Now playing: Makkah Live';});
+radio.addEventListener('play',function(){if(yt.src!=='about:blank')stopMakkah();});
 document.querySelectorAll('.ch').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.ch').forEach(function(x){x.setAttribute('aria-pressed','false');});
 b.setAttribute('aria-pressed','true');
 var ch=b.getAttribute('data-ch');
-if(ch==='makkah'){radio.pause();radio.removeAttribute('src');stage.classList.remove('on');video.style.display='';now.textContent='▶ Now playing: Makkah Live';}
-else{video.style.display='none';stage.classList.add('on');audioName.textContent=streams[ch].name;now.textContent='▶ الآن: '+streams[ch].name;radio.src=streams[ch].url;radio.play().catch(function(){now.textContent='اضغط تشغيل لسماع '+streams[ch].name;});}
+if(ch==='makkah'){stopRadio();stage.classList.remove('on');video.style.display='';yt.src=makkahSound;soundBtn.style.display='none';now.textContent='▶ Now playing: Makkah Live';}
+else{stopMakkah();video.style.display='none';stage.classList.add('on');soundBtn.style.display='none';audioName.textContent=streams[ch].name;now.textContent='▶ Now playing: '+streams[ch].name;radio.src=streams[ch].url;radio.play().catch(function(){now.textContent='Tap play to listen: '+streams[ch].name;});}
 });});
 document.getElementById('shareBtn').addEventListener('click',function(){var data={title:document.title,text:'Holy Quran Live Stream <span lang="ar" class="arabic">القرآن الكريم بث مباشر</span> — Holy Quran Live Stream 24/7',url:'https://holyquraan.live/'};if(navigator.share){navigator.share(data).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){now.textContent='✓ تم نسخ رابط Site <span lang="ar" class="arabic">الموقع</span>';});}});
 document.getElementById('year').textContent=new Date().getFullYear();
