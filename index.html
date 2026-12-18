@@ -92,7 +92,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 <button class="ch" data-ch="saudi" aria-pressed="false"><span aria-hidden="true">🇸🇦</span> Saudi Radio <span lang="ar" class="arabic">إذاعة السعودية</span><small>Audio · 24/7</small></button>
 <button class="ch" data-ch="maher" aria-pressed="false"><span aria-hidden="true">🎙️</span> Maher Al-Muaiqly <span lang="ar" class="arabic">ماهر المعيقلي</span><small>Audio · 24/7</small></button>
 </div>
-<div class="status"><span id="nowPlaying" aria-live="polite">▶ Now playing: Makkah Live</span><span><a href="https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live" target="_blank" rel="noopener">المشاهدة على يوتيوب ↗</a> <button class="share" id="soundBtn" type="button">🔊 Tap for sound</button> <button class="share" id="shareBtn" type="button">↗ مشاركة</button></span></div>
+<div class="status"><span id="nowPlaying" aria-live="polite">▶ Now playing: Makkah Live</span><span><a href="https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live" target="_blank" rel="noopener">المشاهدة على يوتيوب ↗</a> <button class="share" id="soundBtn" type="button">🔊 Tap player for sound</button> <button class="share" id="shareBtn" type="button">↗ مشاركة</button></span></div>
 </div>
 <div class="dedication"><p class="ar">صدقة جارية عن روح المرحومة <strong>فريدة حامد صميدة</strong> ووالدها <strong>حامد محمد صميدة</strong> رحمهما الله، وعن جميع موتى المسلمين.</p><p dir="ltr" lang="en">A continuing charity (sadaqah jariyah) for the souls of <strong>Farida Hamed Samida</strong> and her father <strong>Hamed Mohamed Samida</strong>, may Allah have mercy on them and all deceased Muslims.</p></div>
 </div>
@@ -155,14 +155,14 @@ window.onYouTubeIframeAPIReady=function(){ytPlayer=new YT.Player('yt',{videoId:'
 function ytCmd(f){if(!ytPlayer||!ytReady)return;try{if(f==='playVideo')ytPlayer.playVideo();else if(f==='pauseVideo')ytPlayer.pauseVideo();else if(f==='mute')ytPlayer.mute();else if(f==='unMute')ytPlayer.unMute();}catch(e){}}
 function unmuteSoon(){[900,1600,2600].forEach(function(ms){setTimeout(function(){ytCmd('unMute');ytCmd('playVideo');},ms);});}
 function stopRadio(){radio.pause();radio.removeAttribute('src');radio.load();}
-soundBtn.addEventListener('click',function(){stopRadio();stage.classList.remove('on');video.style.display='';ytCmd('unMute');ytCmd('playVideo');unmuteSoon();soundBtn.style.display='none';now.textContent='▶ Now playing: Makkah Live';});
+soundBtn.addEventListener('click',function(){now.textContent='🔊 Tap the speaker icon inside the player for sound';video.scrollIntoView({behavior:'smooth',block:'center'});});
 radio.addEventListener('play',function(){stopMakkah();});
 document.querySelectorAll('.ch').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.ch').forEach(function(x){x.setAttribute('aria-pressed','false');});
 b.setAttribute('aria-pressed','true');
 var ch=b.getAttribute('data-ch');
-if(ch==='makkah'){stopRadio();stage.classList.remove('on');video.style.display='';ytCmd('unMute');ytCmd('playVideo');unmuteSoon();soundBtn.style.display='none';now.textContent='▶ Now playing: Makkah Live';}
-else{stopMakkah();video.style.display='none';stage.classList.add('on');soundBtn.style.display='none';audioName.textContent=streams[ch].name;now.textContent='▶ Now playing: '+streams[ch].name;var tries=0;function tryRadio(){radio.src=streams[ch].url+(tries?'?r='+Date.now():'');radio.load();var p=radio.play();if(p)p.catch(function(){if(tries++<2)setTimeout(tryRadio,1200);else now.textContent='Tap play to listen: '+streams[ch].name;});}tryRadio();}
+if(ch==='makkah'){stopRadio();stage.classList.remove('on');video.style.display='';ytCmd('mute');ytCmd('playVideo');soundBtn.style.display='';now.textContent='▶ Now playing: Makkah Live';}
+else{stopMakkah();video.style.display='none';stage.classList.add('on');soundBtn.style.display='none';audioName.textContent=streams[ch].name;now.textContent='▶ Now playing: '+streams[ch].name;var tries=0;function tryRadio(){radio.src=streams[ch].url+(tries?'?r='+Date.now():'');radio.load();var p=radio.play();if(p)p.catch(function(){if(tries++<2)setTimeout(tryRadio,1200);else now.innerHTML='Tap play to listen: '+streams[ch].name+' · <a href="'+streams[ch].url+'" target="_blank" rel="noopener">Open stream</a>';});}tryRadio();}
 });});
 document.getElementById('shareBtn').addEventListener('click',function(){var data={title:document.title,text:'Holy Quran Live Stream <span lang="ar" class="arabic">القرآن الكريم بث مباشر</span> — Holy Quran Live Stream 24/7',url:'https://holyquraan.live/'};if(navigator.share){navigator.share(data).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){now.textContent='✓ تم نسخ رابط Site <span lang="ar" class="arabic">الموقع</span>';});}});
 document.getElementById('year').textContent=new Date().getFullYear();
