@@ -69,7 +69,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 <a class="card" href="/live.html#madinah"><span class="icon" aria-hidden="true">🕌</span><h3>Madinah Live <span lang="ar" class="arabic">المدينة المنورة</span></h3><p>Watch Masjid an-Nabawi, the Prophet's Mosque, live, 24/7, on the official Saudi Sunnah TV broadcast.</p><span class="more">Watch Madinah live →</span></a>
 </div>
 <div class="player">
-<div class="audio-stage on" id="audioStage"><div><div class="big" aria-hidden="true">📻</div><p class="ar" id="audioName" style="font-size:1.5rem;color:var(--text)">Quran Radio <span lang="ar" class="arabic">إذاعة القرآن</span></p><p>Live audio radio · Choose a reciter below</p><audio id="radio" controls preload="none" referrerpolicy="no-referrer" aria-label="Quran radio player"></audio></div></div>
+<div class="audio-stage on" id="audioStage"><div><div class="big" aria-hidden="true">📻</div><p class="ar" id="audioName" style="font-size:1.5rem;color:var(--text)">Quran Radio <span lang="ar" class="arabic">إذاعة القرآن</span></p><p>Live audio radio · Choose a reciter below</p><p style="color:var(--muted);font-size:.95rem">Use the player bar at the bottom of the screen — it keeps playing as you browse.</p></div></div>
 <div class="channels" role="group" aria-label="Choose a radio reciter" style="grid-template-columns:repeat(3,1fr)">
 <button class="ch" data-ch="cairo" aria-pressed="false"><span aria-hidden="true">📻</span> Abdul Basit <span lang="ar" class="arabic">عبد الباسط عبد الصمد</span><small>Audio · 24/7</small></button>
 <button class="ch" data-ch="saudi" aria-pressed="false"><span aria-hidden="true">🎙️</span> Abdul Rahman Al-Sudais <span lang="ar" class="arabic">عبد الرحمن السديس</span><small>Audio · 24/7</small></button>
@@ -104,19 +104,23 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 (function(){
 var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
 if(btn&&menu)btn.addEventListener('click',function(){var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'☰';});
-var streams={cairo:{url:'https://backup.qurango.net/radio/abdulbasit_abdulsamad',name:'Abdul Basit Abdulsamad'},saudi:{url:'https://backup.qurango.net/radio/abdulrahman_alsudaes',name:'Abdul Rahman Al-Sudais'},maher:{url:'https://qurango.net/radio/maher',name:'Maher Al-Muaiqly'}};
-var radio=document.getElementById('radio'),now=document.getElementById('nowPlaying'),audioName=document.getElementById('audioName');
+var map={cairo:'basit',saudi:'sudais',maher:'maher'};
+var now=document.getElementById('nowPlaying'),audioName=document.getElementById('audioName');
 document.querySelectorAll('.ch').forEach(function(b){b.addEventListener('click',function(){
-document.querySelectorAll('.ch').forEach(function(x){x.setAttribute('aria-pressed','false');});
-b.setAttribute('aria-pressed','true');
-var ch=b.getAttribute('data-ch');
-radio.pause();audioName.textContent=streams[ch].name;now.textContent='▶ Now playing: '+streams[ch].name;
-var tries=0;function tryRadio(){radio.src=streams[ch].url+(tries?'?r='+Date.now():'');radio.load();var p=radio.play();if(p)p.catch(function(){if(tries++<2)setTimeout(tryRadio,1200);else now.innerHTML='Tap play to listen: '+streams[ch].name+' · <a href="'+streams[ch].url+'" target="_blank" rel="noopener">Open stream</a>';});}tryRadio();
+var id=map[b.getAttribute('data-ch')];
+function go(){if(window.HQPlayer){window.HQPlayer.play(id);}else{setTimeout(go,200);}}
+go();
 });});
+document.addEventListener('hq-player-change',function(e){
+var d=e.detail;
+document.querySelectorAll('.ch').forEach(function(x){x.setAttribute('aria-pressed',map[x.getAttribute('data-ch')]===d.reciter?'true':'false');});
+audioName.textContent=d.name;
+now.textContent=d.playing?('▶ Now playing: '+d.name):(d.blocked?('Tap ▶ in the bottom bar to resume: '+d.name):('⏸ Paused: '+d.name));
+});
 var shareBtn=document.getElementById('shareBtn');
 if(shareBtn)shareBtn.addEventListener('click',function(){var data={title:document.title,text:'Holy Quran Live Stream — Makkah & Madinah 24/7',url:'https://holyquraan.live/'};if(navigator.share){navigator.share(data).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){now.textContent='✓ Site link copied';});}});
 var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
 })();
 </script>
-<script src="assets/global-nav.js?v=8" defer></script></body>
+<script src="assets/global-nav.js?v=9" defer></script></body>
 </html>

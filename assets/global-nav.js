@@ -43,3 +43,111 @@ var fnav=nav.map(function(i){return '<a href="'+i[1]+'">'+i[0]+'</a>'}).join('')
 footer.innerHTML='<strong>HolyQuraan</strong><p>Holy Quran live streams, surahs, duas, prayer tools and guides in English, with the Arabic text of the Quran.</p><nav aria-label="Explore">'+fnav+'</nav><nav><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/contact.html">Contact</a> <a href="/sources.html">Sources</a> <a href="/faq.html">FAQ</a></nav><p>© HolyQuraan</p>';
 document.body.appendChild(footer);
 })();
+
+/* HolyQuraan bottom radio player: Spotify-style persistent bar (radio reciters only).
+   Makkah/Madinah YouTube stays on /live.html. State survives navigation via localStorage. */
+(function(){
+var RECITERS=[
+ {id:'basit',name:'Abdul Basit Abdulsamad',ar:'عبد الباسط عبد الصمد',url:'https://backup.qurango.net/radio/abdulbasit_abdulsamad'},
+ {id:'sudais',name:'Abdul Rahman Al-Sudais',ar:'عبد الرحمن السديس',url:'https://backup.qurango.net/radio/abdulrahman_alsudaes'},
+ {id:'maher',name:'Maher Al-Muaiqly',ar:'ماهر المعيقلي',url:'https://qurango.net/radio/maher'}
+];
+var KEY='hq-player',CLOSED='hq-player-closed';
+var state={reciter:'basit',playing:false,volume:0.9};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state=Object.assign(state,saved);}catch(e){}
+if(!RECITERS.some(function(r){return r.id===state.reciter}))state.reciter='basit';
+var closed=false;try{closed=sessionStorage.getItem(CLOSED)==='1';}catch(e){}
+var isLive=/\/live\.html$/.test(location.pathname);
+var idx=RECITERS.findIndex(function(r){return r.id===state.reciter});
+var audio=new Audio();audio.preload='none';audio.volume=state.volume;
+var retries=0,blocked=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+var css='.hq-player{position:fixed;left:0;right:0;bottom:0;z-index:80;background:linear-gradient(180deg,#0e4a36,#07271c);color:#eef7f1;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 -8px 30px #0007;border-top:2px solid #c9a227;font-family:inherit}'
++'.hq-player button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;border-radius:999px;min-width:42px;height:42px;padding:0 10px;cursor:pointer;font-size:1rem}'
++'.hq-player button:hover{background:#ffffff2a}.hq-player button:focus-visible,.hq-player select:focus-visible,.hq-player input:focus-visible{outline:3px solid #c9a227;outline-offset:2px}'
++'.hq-p-play{background:#c9a227!important;color:#07271c!important;font-weight:800;min-width:52px!important;height:52px!important;font-size:1.25rem!important;border:none!important}'
++'.hq-p-pulse{animation:hqPulse 1.2s infinite}@keyframes hqPulse{0%{box-shadow:0 0 0 0 #c9a227aa}70%{box-shadow:0 0 0 14px #c9a22700}100%{box-shadow:0 0 0 0 #c9a22700}}'
++'.hq-p-info{min-width:0;flex:1}.hq-p-name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hq-p-name .ar{font-weight:400;font-size:.8em;opacity:.85}'
++'.hq-p-status{font-size:.82rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hq-p-status a{color:#ffd970}'
++'.hq-player select{background:#0b3d2e;color:#fff;border:1px solid #ffffff33;border-radius:999px;height:42px;padding:0 8px;max-width:170px}'
++'.hq-p-vol{width:90px;accent-color:#c9a227}'
++'.hq-eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-inline-end:6px;vertical-align:middle}.hq-eq i{width:3px;background:#ffd970;height:4px;border-radius:2px}'
++'.hq-playing .hq-eq i{animation:hqEq .8s infinite alternate}.hq-playing .hq-eq i:nth-child(2){animation-delay:.25s}.hq-playing .hq-eq i:nth-child(3){animation-delay:.5s}'
++'@keyframes hqEq{from{height:4px}to{height:14px}}'
++'body.hq-has-player{padding-bottom:86px}'
++'.hq-p-reopen{position:fixed;right:14px;bottom:14px;z-index:80;background:#0b3d2e;color:#fff;border:2px solid #c9a227;border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:700;box-shadow:0 8px 24px #0006}'
++'@media(max-width:760px){.hq-p-vol,.hq-p-mute,.hq-p-name .ar{display:none}.hq-player{gap:6px;padding:8px}.hq-player select{max-width:104px;font-size:.82rem}.hq-p-name{font-size:.92rem}body.hq-has-player{padding-bottom:78px}}';
+var style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
+var bar=document.createElement('div');bar.className='hq-player';bar.setAttribute('role','region');bar.setAttribute('aria-label','Quran radio player');
+bar.innerHTML='<button type="button" class="hq-p-prev" aria-label="Previous reciter">⏮</button>'
++'<button type="button" class="hq-p-play" aria-label="Play radio">▶</button>'
++'<button type="button" class="hq-p-next" aria-label="Next reciter">⏭</button>'
++'<div class="hq-p-info"><div class="hq-p-name"><span class="hq-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hq-p-title"></span> <span class="ar" lang="ar"></span></div>'
++'<div class="hq-p-status" aria-live="polite"></div></div>'
++'<select class="hq-p-select" aria-label="Choose reciter">'+RECITERS.map(function(r){return '<option value="'+r.id+'">'+r.name+'</option>'}).join('')+'</select>'
++'<button type="button" class="hq-p-mute" aria-label="Mute">🔊</button>'
++'<input type="range" class="hq-p-vol" min="0" max="1" step="0.05" aria-label="Volume">'
++'<button type="button" class="hq-p-close" aria-label="Close player">✕</button>';
+document.body.appendChild(bar);
+var reopen=document.createElement('button');reopen.type='button';reopen.className='hq-p-reopen';reopen.textContent='🎧 Quran Radio';reopen.setAttribute('aria-label','Open Quran radio player');reopen.style.display='none';
+document.body.appendChild(reopen);
+var playBtn=bar.querySelector('.hq-p-play'),titleEl=bar.querySelector('.hq-p-title'),arEl=bar.querySelector('.hq-p-name .ar'),
+statusEl=bar.querySelector('.hq-p-status'),selectEl=bar.querySelector('.hq-p-select'),volEl=bar.querySelector('.hq-p-vol'),muteBtn=bar.querySelector('.hq-p-mute');
+volEl.value=state.volume;
+function current(){return RECITERS[idx]}
+function emit(){try{document.dispatchEvent(new CustomEvent('hq-player-change',{detail:{reciter:current().id,name:current().name,playing:!audio.paused,blocked:blocked}}));}catch(e){}}
+function render(status){
+ titleEl.textContent=current().name;arEl.textContent=current().ar;selectEl.value=current().id;
+ var playing=!audio.paused;
+ bar.classList.toggle('hq-playing',playing);
+ playBtn.textContent=playing?'⏸':'▶';
+ playBtn.setAttribute('aria-label',playing?'Pause radio':(blocked?'Tap to resume radio':'Play radio'));
+ playBtn.classList.toggle('hq-p-pulse',blocked&&!playing);
+ muteBtn.textContent=(audio.muted||audio.volume===0)?'🔇':'🔊';
+ if(status!=null)statusEl.innerHTML=status;
+ emit();
+}
+function show(){closed=false;try{sessionStorage.removeItem(CLOSED);}catch(e){}bar.style.display='flex';reopen.style.display='none';document.body.classList.add('hq-has-player');}
+function hide(){bar.style.display='none';reopen.style.display='block';document.body.classList.remove('hq-has-player');}
+function pauseYouTube(){document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');}catch(e){}});}
+function play(id){
+ if(id){var n=RECITERS.findIndex(function(r){return r.id===id});if(n>-1)idx=n;}
+ show();state.reciter=current().id;state.playing=true;blocked=false;save();
+ if(isLive)pauseYouTube();
+ if(audio.dataset.reciter!==current().id||!audio.src){audio.src=current().url;audio.dataset.reciter=current().id;retries=0;}
+ render('Loading live radio… <span lang="ar">جارٍ التشغيل</span>');
+ var p=audio.play();
+ if(p)p.catch(function(){blocked=true;render('Tap ▶ to resume · <span lang="ar">اضغط للاستئناف</span>');});
+}
+function pause(){audio.pause();state.playing=false;blocked=false;save();render('Paused · <span lang="ar">متوقف مؤقتًا</span>');}
+playBtn.onclick=function(){if(audio.paused)play();else pause();};
+bar.querySelector('.hq-p-next').onclick=function(){idx=(idx+1)%RECITERS.length;state.reciter=current().id;save();if(state.playing||!audio.paused)play();else{audio.dataset.reciter='';render('Live radio · <span lang="ar">إذاعة مباشرة</span>');}};
+bar.querySelector('.hq-p-prev').onclick=function(){idx=(idx+RECITERS.length-1)%RECITERS.length;state.reciter=current().id;save();if(state.playing||!audio.paused)play();else{audio.dataset.reciter='';render('Live radio · <span lang="ar">إذاعة مباشرة</span>');}};
+selectEl.onchange=function(){play(selectEl.value);};
+volEl.oninput=function(){audio.volume=parseFloat(volEl.value);audio.muted=false;state.volume=audio.volume;save();render();};
+muteBtn.onclick=function(){audio.muted=!audio.muted;render();};
+bar.querySelector('.hq-p-close').onclick=function(){audio.pause();state.playing=false;blocked=false;save();closed=true;try{sessionStorage.setItem(CLOSED,'1');}catch(e){}hide();render('');};
+reopen.onclick=function(){show();render(state.playing?'Tap ▶ to resume':'Live radio · <span lang="ar">إذاعة مباشرة</span>');};
+audio.addEventListener('playing',function(){blocked=false;state.playing=true;save();render('▶ Live radio · <span lang="ar">إذاعة القرآن مباشرة</span>');});
+audio.addEventListener('pause',function(){render();});
+audio.addEventListener('error',function(){
+ if(!state.playing)return;
+ if(retries<1){retries++;setTimeout(function(){audio.src=current().url+'?r='+Date.now();audio.load();var p=audio.play();if(p)p.catch(function(){blocked=true;render('Tap ▶ to resume');});},1200);}
+ else{blocked=true;render('Stream unavailable · <a href="'+current().url+'" target="_blank" rel="noopener">Open stream ↗</a>');}
+});
+window.addEventListener('beforeunload',function(){if(!audio.paused){state.playing=true;state.reciter=current().id;save();}});
+window.HQPlayer={play:play,pause:pause,state:function(){return{reciter:current().id,name:current().name,playing:!audio.paused};}};
+if(closed){hide();render('');}
+else{
+ show();
+ if(isLive){
+   /* Radio pauses on the Live page so it never overlaps Makkah/Madinah YouTube.
+      Playing intent is kept, so it resumes on the next page; ▶ here pauses YouTube first. */
+   render(state.playing?'Radio paused on Live page — ▶ resumes (pauses video)':'Live radio · <span lang="ar">إذاعة مباشرة</span>');
+ }else if(state.playing){
+   play(); /* auto-resume; if the browser blocks it, the pulsing ▶ shows Tap to resume */
+ }else{
+   render('Live radio · Choose a reciter <span lang="ar">اختر قارئًا</span>');
+ }
+}
+})();
