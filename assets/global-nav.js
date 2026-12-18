@@ -1,7 +1,7 @@
 /* HolyQuraan global nav: English only, slim mobile header. Arabic appears only as small secondary labels. */
 (function(){
 try{localStorage.removeItem('hq-lang')}catch(e){}
-var nav=[['Live','/makkah-live.html'],['Quran','/surahs.html'],['Duas & Adhkar','/adhkar.html'],['Tools','/tools.html'],['Learn','/guides.html'],['Search','/search.html']];
+var nav=[['Live','/live.html'],['Quran','/surahs.html'],['Duas & Adhkar','/adhkar.html'],['Tools','/tools.html'],['Learn','/guides.html'],['Search','/search.html']];
 var css='.hq-skip{position:absolute;left:-9999px}.hq-skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}'
 +'.hq-crumbs{max-width:1100px;margin:10px auto 0;padding:0 16px;font-size:.9rem}.hq-crumbs a{color:#0b3d2e}'
 +'.hq-global a:focus-visible,.hq-global button:focus-visible{outline:3px solid #c9a227;outline-offset:2px}'
