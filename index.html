@@ -84,8 +84,8 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 <p class="lead-ar" lang="ar" dir="rtl">استمع وشاهد تلاوة القرآن الكريم على مدار الساعة من مكة المكرمة والمدينة المنورة وإذاعات القرآن، مع سور وأذكار وصفحات رمضان بلغات متعددة — مجانًا وبدون تسجيل.</p>
 <div class="hero-ctas"><a class="btn btn-primary" href="#live">▶ Watch Makkah Live</a><a class="btn btn-ghost" href="/surahs.html">Read the Surahs <span lang="ar" class="arabic">السور</span></a><a class="btn btn-ghost" href="/ramadan-2027.html">🌙 Ramadan 2027 <span lang="ar" class="arabic">رمضان</span></a></div><div class="hq-stats" aria-label="Highlights"><div><strong>24/7</strong><span>Live recitation</span></div><div><strong>114</strong><span>Surahs to read</span></div><div><strong>5</strong><span>Languages</span></div><div><strong>Free</strong><span>For everyone</span></div></div>
 <div class="player">
-<div class="frame" id="videoStage"><iframe id="yt" title="Makkah live stream — بث مكة المكرمة المباشر" src="https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&amp;playsinline=1&amp;autoplay=1&amp;mute=1&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fholyquraan.live" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="audio-stage" id="audioStage"><div><div class="big" aria-hidden="true">📻</div><p class="ar" id="audioName" style="font-size:1.5rem;color:var(--text)"></p><p>إذاعة صوتية مباشرة · Live audio radio</p><audio id="radio" controls preload="auto" aria-label="مشغل الإذاعة الصوتية"></audio></div></div>
+<div class="frame" id="videoStage"><div id="yt"></div></div>
+<div class="audio-stage" id="audioStage"><div><div class="big" aria-hidden="true">📻</div><p class="ar" id="audioName" style="font-size:1.5rem;color:var(--text)"></p><p>إذاعة صوتية مباشرة · Live audio radio</p><audio id="radio" controls preload="auto" referrerpolicy="no-referrer" aria-label="مشغل الإذاعة الصوتية"></audio></div></div>
 <div class="channels" role="group" aria-label="Choose a live channel">
 <button class="ch" data-ch="makkah" aria-pressed="true"><span aria-hidden="true">🕋</span> Makkah Live <span lang="ar" class="arabic">مكة المكرمة</span><small>Video · 24/7</small></button>
 <button class="ch" data-ch="cairo" aria-pressed="false"><span aria-hidden="true">📻</span> Cairo Radio <span lang="ar" class="arabic">إذاعة القاهرة</span><small>Audio · 24/7</small></button>
@@ -138,6 +138,7 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 </div>
 <p class="copy">© <span id="year">2026</span> HolyQuraan.live · <span dir="ltr" lang="en">Holy Quran Live Stream 24/7 · Designed by Mohamed Ibrahim</span> · <a href="fr/" lang="fr">Français</a> · <a href="de/" lang="de">Deutsch</a> · <a href="es/" lang="es">Español</a></p>
 </div></footer>
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 (function(){
 var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
@@ -149,8 +150,9 @@ var radio=document.getElementById('radio'),video=document.getElementById('videoS
 var makkahMuted='https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&playsinline=1&autoplay=1&mute=1&enablejsapi=1';
 var makkahSound='https://www.youtube-nocookie.com/embed/IsJTAdC3-Jw?rel=0&playsinline=1&autoplay=1&mute=0&enablejsapi=1';
 function stopMakkah(){ytCmd('pauseVideo');ytCmd('mute');}
-function ytCmd(f){try{yt.contentWindow.postMessage(JSON.stringify({event:'listening',id:'yt',channel:'widget'}),'*');yt.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[],id:'yt',channel:'widget'}),'*');}catch(e){}}
-yt.addEventListener('load',function(){ytCmd('playVideo');});
+var ytPlayer=null,ytReady=false;
+window.onYouTubeIframeAPIReady=function(){ytPlayer=new YT.Player('yt',{videoId:'IsJTAdC3-Jw',playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,origin:'https://holyquraan.live'},events:{onReady:function(e){ytReady=true;e.target.mute();e.target.playVideo();}}});};
+function ytCmd(f){if(!ytPlayer||!ytReady)return;try{if(f==='playVideo')ytPlayer.playVideo();else if(f==='pauseVideo')ytPlayer.pauseVideo();else if(f==='mute')ytPlayer.mute();else if(f==='unMute')ytPlayer.unMute();}catch(e){}}
 function unmuteSoon(){[900,1600,2600].forEach(function(ms){setTimeout(function(){ytCmd('unMute');ytCmd('playVideo');},ms);});}
 function stopRadio(){radio.pause();radio.removeAttribute('src');radio.load();}
 soundBtn.addEventListener('click',function(){stopRadio();stage.classList.remove('on');video.style.display='';ytCmd('unMute');ytCmd('playVideo');unmuteSoon();soundBtn.style.display='none';now.textContent='▶ Now playing: Makkah Live';});
