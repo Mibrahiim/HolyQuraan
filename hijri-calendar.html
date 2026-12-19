@@ -7,5 +7,5 @@ var now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),la
 var rows='<table><tr><th>Gregorian</th><th>Hijri (Umm al-Qura)</th></tr>';
 for(var d=1;d<=last.getDate();d++){var dt=new Date(y,m,d);rows+='<tr'+(d===now.getDate()?' style="color:#d4af37;font-weight:bold"':'')+'><td>'+dt.toLocaleDateString()+'</td><td>'+fmtDate(dt)+'</td></tr>';}
 document.getElementById('month').innerHTML=rows+'</table>';
-</script></main><script src="/assets/global-nav.js?v=12" defer></script>
+</script></main><script src="/assets/global-nav.js?v=13" defer></script>
 </body></html>

@@ -1,7 +1,7 @@
 /* HolyQuraan global nav: English only, slim mobile header. Arabic appears only as small secondary labels. */
 (function(){
 try{localStorage.removeItem('hq-lang')}catch(e){}
-var nav=[['Live','/live.html'],['Quran','/surahs.html'],['Duas & Adhkar','/adhkar.html'],['Tools','/tools.html'],['Learn','/guides.html'],['Search','/search.html']];
+var nav=[['Live','/live.html'],['Quran','/surahs.html'],['Duas & Adhkar','/adhkar.html'],['Tools','/tools.html'],['Learn','/guides.html'],['Podcast','/podcast.html'],['Search','/search.html']];
 var css='.hq-skip{position:absolute;left:-9999px}.hq-skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}'
 +'.hq-crumbs{max-width:1100px;margin:10px auto 0;padding:0 16px;font-size:.9rem}.hq-crumbs a{color:#0b3d2e}'
 +'.hq-global a:focus-visible,.hq-global button:focus-visible{outline:3px solid #c9a227;outline-offset:2px}'
@@ -32,7 +32,8 @@ var sec=nav[4];var p=location.pathname;
 if(/live|channels|readers/.test(p))sec=nav[0];
 else if(/surah|kahf|quran/.test(p))sec=nav[1];
 else if(/adhkar|dua|rabbana|names/.test(p))sec=nav[2];
-else if(/search\.html/.test(p))sec=nav[5];
+else if(/podcast/.test(p))sec=nav[5];
+else if(/search\.html/.test(p))sec=nav[6];
 else if(/tool|qibla|tasbih|zakat|prayer|hijri|khatmah/.test(p))sec=nav[3];
 crumbs.innerHTML='<a href="/">Home</a> › <a href="'+sec[1]+'">'+sec[0]+'</a>';
 header.after(crumbs);}

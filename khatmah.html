@@ -5,5 +5,5 @@ document.getElementById('out').innerHTML='<p><b>'+per+' pages per day</b> (about
 document.querySelectorAll('input[type=checkbox]').forEach(function(c){c.onchange=function(){c.checked?localStorage.setItem(c.dataset.k,1):localStorage.removeItem(c.dataset.k);};});}
 document.getElementById('start').value=new Date().toISOString().slice(0,10);
 document.getElementById('go').onclick=plan;plan();
-</script></main><script src="/assets/global-nav.js?v=12" defer></script>
+</script></main><script src="/assets/global-nav.js?v=13" defer></script>
 </body></html>
