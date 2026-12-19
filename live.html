@@ -64,13 +64,14 @@ footer{margin-top:3rem;border-top:1px solid var(--line);background:#05130e;paddi
 <div class="status"><span id="nowPlaying" aria-live="polite">▶ Now playing: Makkah Live</span><span><a id="ytLink" href="https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live" target="_blank" rel="noopener">Watch on YouTube ↗</a> <button class="share" id="soundBtn" type="button">🔊 Tap player for sound</button></span></div>
 </div>
 <div class="dedication"><p class="ar">صدقة جارية عن روح المرحومة <strong>فريدة حامد صميدة</strong> ووالدها <strong>حامد محمد صميدة</strong> رحمهما الله، وعن جميع موتى المسلمين.</p><p dir="ltr" lang="en">A continuing charity (sadaqah jariyah) for the souls of <strong>Farida Hamed Samida</strong> and her father <strong>Hamed Mohamed Samida</strong>, may Allah have mercy on them and all deceased Muslims.</p></div>
+<p class="live-note">Player not loading? Watch on the official channel: <a href="https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live" target="_blank" rel="noopener">Saudi Quran TV (Makkah) ↗</a> · <a href="https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw/live" target="_blank" rel="noopener">Saudi Sunnah TV (Madinah) ↗</a></p>
 <p class="live-note">Sources: Makkah Live is the official <strong>Saudi Quran TV</strong> live broadcast and Madinah Live is the official <strong>Saudi Sunnah TV</strong> live broadcast, shown through YouTube's standard embeddable player with the channels' own branding. HolyQuraan does not copy, re-host or sell access to these broadcasts, and this page carries no advertising. See our <a href="/sources.html">sources page</a> for full attribution. Prefer audio? Listen to Abdul Basit, Al-Sudais and Maher Al-Muaiqly radio on the <a href="/">homepage</a>.</p>
 </div>
 </main>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 (function(){
-var videos={makkah:{id:'IsJTAdC3-Jw',name:'Makkah Live',link:'https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live'},madinah:{id:'27cln-IxOGo',name:'Madinah Live',link:'https://www.youtube.com/watch?v=27cln-IxOGo'}};
+var videos={makkah:{id:'IsJTAdC3-Jw',name:'Makkah Live',link:'https://www.youtube.com/channel/UCos52azQNBgW63_9uDJoPDA/live'},madinah:{id:'27cln-IxOGo',name:'Madinah Live',link:'https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw/live'}};
 var current=(location.hash==='#madinah')?'madinah':'makkah';
 var now=document.getElementById('nowPlaying'),ytLink=document.getElementById('ytLink'),soundBtn=document.getElementById('soundBtn');
 var ytPlayer=null,ytReady=false;
@@ -85,5 +86,5 @@ if(ytPlayer&&ytReady){try{ytPlayer.loadVideoById(videos[ch].id);ytPlayer.mute();
 });});
 })();
 </script>
-<script src="assets/global-nav.js?v=9" defer></script></body>
+<script src="assets/global-nav.js?v=12" defer></script></body>
 </html>

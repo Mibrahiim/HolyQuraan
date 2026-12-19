@@ -24,7 +24,7 @@ nav.forEach(function(item){var a=document.createElement('a');a.href=item[1];a.te
 var toggle=header.querySelector('.hq-toggle');
 toggle.onclick=function(){toggle.setAttribute('aria-expanded',navEl.classList.toggle('hq-open'))};
 document.body.insertBefore(header,document.body.firstChild);
-var skip=document.createElement('a');skip.className='hq-skip';skip.href='#main';skip.textContent='Home';document.body.insertBefore(skip,header);
+var skip=document.createElement('a');skip.className='hq-skip';skip.href='#main';skip.textContent='Skip to content';document.body.insertBefore(skip,header);
 var mainEl=document.querySelector('main');if(mainEl&&!mainEl.id)mainEl.id='main';
 var isHome=/^\/(index\.html)?$/.test(location.pathname)||/404\.html$/.test(location.pathname);
 if(!isHome){var crumbs=document.createElement('nav');crumbs.className='hq-crumbs';crumbs.setAttribute('aria-label','Breadcrumb');
@@ -36,8 +36,6 @@ else if(/search\.html/.test(p))sec=nav[5];
 else if(/tool|qibla|tasbih|zakat|prayer|hijri|khatmah/.test(p))sec=nav[3];
 crumbs.innerHTML='<a href="/">Home</a> › <a href="'+sec[1]+'">'+sec[0]+'</a>';
 header.after(crumbs);}
-document.querySelectorAll('#remaining-nav,.hq-announcement,body>header,body>nav,nav,footer').forEach(function(el){if(header.contains(el)||el.classList.contains('hq-footer')||el.classList.contains('hq-crumbs'))return;
-var al=el.getAttribute('aria-label')||'';if(el.tagName==='FOOTER'||(el.tagName==='HEADER'&&/HolyQuraan/.test(el.textContent||''))||/99 Names|Makkah Live|Madinah Live|English/.test(el.textContent||'')||['Main','Primary','Explore'].indexOf(al)>-1)el.remove()});
 var footer=document.createElement('footer');footer.className='hq-footer';
 var fnav=nav.map(function(i){return '<a href="'+i[1]+'">'+i[0]+'</a>'}).join('');
 footer.innerHTML='<strong>HolyQuraan</strong><p>Holy Quran live streams, surahs, duas, prayer tools and guides in English, with the Arabic text of the Quran.</p><nav aria-label="Explore">'+fnav+'</nav><nav><a href="/about.html">About</a> <a href="/privacy.html">Privacy</a> <a href="/contact.html">Contact</a> <a href="/sources.html">Sources</a> <a href="/faq.html">FAQ</a></nav><p>Follow HolyQuraan: <a href="https://www.instagram.com/holyquraan.live/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/holyquraan.live/" target="_blank" rel="noopener">Facebook</a></p><p>© HolyQuraan</p>';
@@ -56,12 +54,13 @@ var KEY='hq-player',CLOSED='hq-player-closed';
 var state={reciter:'basit',playing:false,volume:0.9};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)state=Object.assign(state,saved);}catch(e){}
 if(!RECITERS.some(function(r){return r.id===state.reciter}))state.reciter='basit';
+if(state.playing&&(!state.at||Date.now()-state.at>30*60*1000))state.playing=false; /* stale intent expires */
 var closed=false;try{closed=sessionStorage.getItem(CLOSED)==='1';}catch(e){}
 var isLive=/\/live\.html$/.test(location.pathname);
 var idx=RECITERS.findIndex(function(r){return r.id===state.reciter});
 var audio=new Audio();audio.preload='none';audio.volume=state.volume;
 var retries=0,blocked=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function save(){state.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 var css='.hq-player{position:fixed;left:0;right:0;bottom:0;z-index:80;background:linear-gradient(180deg,#0e4a36,#07271c);color:#eef7f1;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 -8px 30px #0007;border-top:2px solid #c9a227;font-family:inherit}'
 +'.hq-player button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;border-radius:999px;min-width:42px;height:42px;padding:0 10px;cursor:pointer;font-size:1rem}'
 +'.hq-player button:hover{background:#ffffff2a}.hq-player button:focus-visible,.hq-player select:focus-visible,.hq-player input:focus-visible{outline:3px solid #c9a227;outline-offset:2px}'
@@ -132,7 +131,7 @@ audio.addEventListener('playing',function(){blocked=false;state.playing=true;sav
 audio.addEventListener('pause',function(){render();});
 audio.addEventListener('error',function(){
  if(!state.playing)return;
- if(retries<1){retries++;setTimeout(function(){audio.src=current().url+'?r='+Date.now();audio.load();var p=audio.play();if(p)p.catch(function(){blocked=true;render('Tap ▶ to resume');});},1200);}
+ if(retries<2){retries++;setTimeout(function(){audio.src=retries<2?current().url:current().url+'?r='+Date.now();audio.load();var p=audio.play();if(p)p.catch(function(){blocked=true;render('Tap ▶ to resume');});},1200);}
  else{blocked=true;render('Stream unavailable · <a href="'+current().url+'" target="_blank" rel="noopener">Open stream ↗</a>');}
 });
 window.addEventListener('beforeunload',function(){if(!audio.paused){state.playing=true;state.reciter=current().id;save();}});
